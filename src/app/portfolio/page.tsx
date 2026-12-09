@@ -1,153 +1,203 @@
 "use client";
+
+// Portfolio: a featured project card followed by a grid of the rest
+// (data in src/constants). Text sits on white cards (black ink); the pastel
+// project gradients frame the screenshots instead of sitting under text.
 import { motion } from "framer-motion";
+import { ArrowUpRight, Github } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { useRef } from "react";
 
-// Define the type for a portfolio item
-export interface PortfolioItem {
-  color: string;
-  title: string;
-  desc: string;
-  img: string;
-  link: string;
-}
-const projects: PortfolioItem[] = [
-  {
-    color: "from-blue-300 to-violet-300",
-    title: "Draw.app",
-    desc: "This project is an Excalidraw clone built with a Turbo monorepo. It features a Next.js frontend, Express and WebSocket backends, and a PostgreSQL database managed via Prisma ORM. Real-time drawing sync is achieved using WebSockets, with scalable, modular code structure.",
-    img: "https://res.cloudinary.com/dn0nsms3w/image/upload/v1796666253/intro-v2_ep5n3k.png",
-    link: "https://draw.altherius.in/",
-  },
-  {
-    color: "from-violet-300 to-purple-300",
-    title: "Portfolio 2",
-    desc: "This portfolio uses Next.js, React, and TypeScript for a performant, SEO-friendly SPA. Tailwind CSS powers the responsive UI. Features include animated components (Framer Motion), a 3D globe (Three.js), parallax effects, and Sentry integration for error monitoring.",
-    img: "https://res.cloudinary.com/dn0nsms3w/image/upload/v1751717662/projects/Screenshot_2025-07-05_174402_vvxndk.png",
-    link: "https://refresh.altherius.in/",
-  },
-  {
-    color: "from-purple-300 to-red-300",
-    title: "Multistep Form",
-    desc: "A modern React/Next.js application featuring a centered, card-style form UI built with Tailwind CSS. The project uses modular components for maintainability and Lucide icons for visual clarity. The main page displays a shadowed, rounded form container with a close icon and integrates custom form logic, providing a clean, interactive user experience.",
-    img: "https://res.cloudinary.com/dn0nsms3w/image/upload/v1751716050/projects/Screenshot_2025-07-05_171620_igtasa.png",
-    link: "https://nablasol.altherius.in/",
-  },
-  {
-    color: "from-red-300 to-blue-300",
-    title: "Airbnb clone",
-    desc: "Engineered a feature-rich Airbnb clone, leveraging HTML, CSS, JavaScript, MongoDB, Node.js, and Express with MVC architecture, showcasing adeptness in full-stack development, database integration, and system design.",
-    img: "https://res.cloudinary.com/dn0nsms3w/image/upload/v1714991378/projects/airlust_new_p2idmx.png",
-    link: "https://airlust.altherius.in",
-  },
-  {
-    color: "from-blue-300 to-violet-300",
-    title: "Food App",
-    desc: "Built a dynamic food ordering application with Next.js, MongoDB, Tailwind CSS, Amazon S3, and Google Authentication. Features include user authentication, menu browsing, cart management, and order processing. Demonstrated proficiency in full-stack development, RESTful API integration, and deployment.",
-    img: "https://res.cloudinary.com/dn0nsms3w/image/upload/v1714972797/projects/food-app_fydlxj.png",
-    link: "https://food-app.altherius.in/",
-  },
-  {
-    color: "from-violet-300 to-purple-300",
-    title: "Car Showcase",
-    desc: "Developed a comprehensive car deals website using Next.js, Tailwind CSS, and various APIs. The site features real-time data updates and a responsive design, providing an optimal user experience for browsing and managing car listings.",
-    img: "https://res.cloudinary.com/dn0nsms3w/image/upload/v1719927625/projects/car-deals.png",
-    link: "https://car-deals-ruddy.vercel.app/",
-  },
-  {
-    color: "from-purple-300 to-red-300",
-    title: "Spotify Clone",
-    desc: "Developed my first project—a Spotify-inspired clone—using raw HTML and CSS. Designed and implemented user interface components from scratch, demonstrating foundational skills in front-end web development and design.",
-    img: "https://res.cloudinary.com/dn0nsms3w/image/upload/v1714991241/projects/spotifyclone_ujkoky.png",
-    link: "https://spot.altherius.in",
-  },
+import { featuredProject as featured, projects, type Project } from "@/constants";
+
+// Project gradients from DESIGN.md, rotated in order.
+const GRADIENTS = [
+  "from-blue-300 to-violet-300",
+  "from-violet-300 to-purple-300",
+  "from-purple-300 to-red-300",
+  "from-red-300 to-blue-300",
 ];
 
 // Images are served `unoptimized` (static export), so let Cloudinary resize
 // and pick the best format (AVIF/WebP) instead of shipping the original PNG.
-// 1200px covers the largest card (600px) on 2x screens.
 const optimizedImage = (url: string) =>
   url.replace("/image/upload/", "/image/upload/f_auto,q_auto,c_limit,w_1200/");
 
-const PortfolioPage = () => {
-  const ref = useRef(null);
+const external = { target: "_blank", rel: "noopener noreferrer" } as const;
 
-  return (
-    <motion.div
-      className="h-full"
-      initial={{ y: "-200vh" }}
-      animate={{ y: "0%" }}
-      transition={{ duration: 0.5 }}
-      ref={ref}
-    >
-      {/* container */}
-      <div
-        className="relative h-full overflow-y-scroll lg:flex flex-col select-none scrollbar-hide snap-y snap-mandatory scroll-smooth"
-        ref={ref}
+const Tags = ({ tags, highlight = [] }: { tags: string[]; highlight?: string[] }) => (
+  <ul className="flex flex-wrap gap-2 px-0.5" aria-label="Built with">
+    {tags.map((tag) => (
+      <li
+        key={tag}
+        className={`rounded px-2 py-0.5 text-xs md:text-sm font-medium ring-2 ring-black ${
+          highlight.includes(tag) ? "bg-black text-white" : ""
+        }`}
       >
-        {/* <div ref={ref} className="h-[600vh] relative"> */}
-        <div className="min-h-[60vh] flex justify-center items-center snap-start gap-4">
-          <h1 className="text-8xl text-center tracking-wider">My Works</h1>
-        </div>
+        {tag}
+      </li>
+    ))}
+  </ul>
+);
 
-        {projects.map((item, index) => (
-          <div
-            className="snap-start h-[calc(100vh-6rem)] m-2 md:m-8"
-            key={index}
-          >
-            <div
-              className={`h-[calc(100vh-8rem)] flex items-center justify-center bg-gradient-to-r rounded-xl ${item.color}`}
-            >
-              <div className="flex flex-col gap-6 text-white lg:px-20">
-                <h1 className="text-5xl font-bold lg:text-5xl xl:text-7xl tracking-wide">
-                  {item.title}
-                </h1>
+const ProjectLinks = ({ project }: { project: Project }) => (
+  <div className="flex flex-wrap gap-3 px-0.5">
+    <Link
+      href={project.live}
+      {...external}
+      aria-label={`Live site: ${project.title} (opens in a new tab)`}
+      className="px-4 py-2 rounded-lg ring-2 ring-black bg-black text-white hover:bg-gray-700 hover:ring-gray-700 transition-colors flex items-center gap-1.5 text-sm md:text-base"
+    >
+      live site <ArrowUpRight size={16} aria-hidden />
+    </Link>
+    {project.source && (
+      <Link
+        href={project.source}
+        {...external}
+        aria-label={`Source code: ${project.title} on GitHub (opens in a new tab)`}
+        className="px-4 py-2 rounded-lg ring-2 ring-black hover:bg-black hover:text-white transition-colors flex items-center gap-1.5 text-sm md:text-base"
+      >
+        <Github size={16} aria-hidden /> source
+      </Link>
+    )}
+  </div>
+);
 
-                <div className="lg:grid lg:grid-cols-2">
-                  <div className="">
-                    <div className="relative w-80 h-56 md:w-96 md:h-64 lg:w-[500px] lg:h-[350px] xl:w-[600px] xl:h-[420px]">
-                      <Image
-                        src={optimizedImage(item.img)}
-                        alt={`Screenshot of ${item.title}`}
-                        fill
-                        className="object-contain"
-                      />
-                    </div>
-                  </div>
-                  <div className="py-8 lg:px-8">
-                    <p className="text-wrap w-80 md:w-96 lg:w-[500px] lg:text-xl xl:w-[600px] max-w-[600px]">
-                      {item.desc}
-                    </p>
-                    <div className="flex justify-end lg:justify-start ">
-                      <Link
-                        href={item.link}
-                        target="_blank"
-                        className="p-2 lg:ml-0 text-sm md:p-4 md:text-md lg:p-8 lg:text-lg bg-white text-gray-700 font-semibold m-4 rounded"
-                      >
-                        Visit Project
-                      </Link>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
+const Screenshot = ({
+  project,
+  gradient,
+  priority = false,
+  sizes,
+}: {
+  project: Project;
+  gradient: string;
+  priority?: boolean;
+  sizes: string;
+}) => (
+  <div
+    className={`relative aspect-[16/10] rounded-lg bg-gradient-to-br ${gradient} overflow-hidden`}
+  >
+    <div className="absolute inset-4 md:inset-6">
+      <Image
+        src={optimizedImage(project.img)}
+        alt={`Screenshot of ${project.title}`}
+        fill
+        priority={priority}
+        sizes={sizes}
+        className="object-contain drop-shadow-lg"
+      />
+    </div>
+  </div>
+);
+
+const reveal = {
+  initial: { opacity: 0, y: 24 },
+  whileInView: { opacity: 1, y: 0 },
+  viewport: { once: true, amount: 0.2 },
+  transition: { duration: 0.4 },
+} as const;
+
+const PortfolioPage = () => (
+  <motion.div
+    className="h-full"
+    initial={{ y: "-200vh" }}
+    animate={{ y: "0%" }}
+    transition={{ duration: 0.5 }}
+  >
+    <div className="h-full overflow-y-auto scrollbar-hide scroll-smooth">
+      <div className="px-4 sm:px-8 md:px-12 lg:px-20 xl:px-48 pt-8 pb-16 flex flex-col gap-12">
+        {/* header */}
+        <header className="flex flex-col gap-3">
+          <h1 className="font-bold text-4xl lg:text-5xl tracking-wide">MY WORK</h1>
+          <p className="text-lg lg:text-xl max-w-2xl">
+            Things I&apos;ve built, and then tried hard to break.
+          </p>
+        </header>
+
+        {/* featured */}
+        <motion.article
+          {...reveal}
+          data-test="featured-project"
+          className="bg-white rounded-xl p-4 md:p-6 lg:p-8 grid lg:grid-cols-5 gap-6 lg:gap-10 items-center"
+        >
+          <div className="lg:col-span-3">
+            <Screenshot
+              project={featured}
+              gradient={GRADIENTS[0]}
+              priority
+              sizes="(min-width: 1024px) 60vw, 100vw"
+            />
           </div>
-        ))}
-        {/* footer */}
-        <div className="relative w-full min-h-[calc(100vh-6rem)] flex flex-col items-center justify-center text-center snap-start">
-          <h2 className="text-6xl">Do you have a project ?</h2>
+          <div className="lg:col-span-2 flex flex-col gap-4">
+            <p className="text-sm font-semibold uppercase tracking-wider text-gray-600 flex items-center gap-2">
+              <span className="w-2 h-2 rounded-full bg-red-400" aria-hidden />
+              featured · {featured.year}
+            </p>
+            <h2 className="text-3xl xl:text-5xl font-bold tracking-wide">
+              {featured.title}
+            </h2>
+            <p className="text-lg">{featured.summary}</p>
+            <ul className="flex flex-col gap-2 text-gray-700">
+              {featured.highlights?.map((h) => (
+                <li key={h} className="flex gap-2">
+                  <span className="mt-2 w-1.5 h-1.5 shrink-0 rounded-full bg-black" aria-hidden />
+                  {h}
+                </li>
+              ))}
+            </ul>
+            <Tags tags={featured.tags} highlight={featured.highlightTags} />
+            <ProjectLinks project={featured} />
+          </div>
+        </motion.article>
+
+        {/* grid */}
+        <section aria-labelledby="more-projects" className="flex flex-col gap-6">
+          <h2
+            id="more-projects"
+            className="text-sm font-semibold uppercase tracking-wider text-gray-600"
+          >
+            more projects
+          </h2>
+          <ul className="grid md:grid-cols-2 gap-6 lg:gap-8">
+            {projects.map((project, i) => (
+              <motion.li
+                key={project.title}
+                {...reveal}
+                data-test="project-card"
+                className="bg-white rounded-xl p-4 md:p-5 flex flex-col gap-4 transition-shadow hover:shadow-xl"
+              >
+                <Screenshot
+                  project={project}
+                  gradient={GRADIENTS[(i + 1) % GRADIENTS.length]}
+                  sizes="(min-width: 768px) 45vw, 100vw"
+                />
+                <div className="flex items-baseline justify-between gap-4">
+                  <h3 className="text-2xl font-bold">{project.title}</h3>
+                  <span className="text-sm font-semibold text-red-600">
+                    {project.year}
+                  </span>
+                </div>
+                <p className="text-gray-700 grow">{project.summary}</p>
+                <Tags tags={project.tags} />
+                <ProjectLinks project={project} />
+              </motion.li>
+            ))}
+          </ul>
+        </section>
+
+        {/* closing */}
+        <section className="flex flex-col md:flex-row items-center justify-center gap-4 md:gap-12 text-center md:text-left">
+          <div className="flex flex-col gap-2">
+            <h2 className="font-bold text-2xl lg:text-3xl">HAVE A PROJECT IN MIND?</h2>
+            <p className="text-lg">I&apos;d love to hear about it.</p>
+          </div>
           <div className="relative">
-            {/* SVG */}
             <motion.svg
               animate={{ rotate: 360 }}
-              transition={{
-                duration: 8,
-                ease: "linear",
-                repeat: Infinity,
-              }}
-              viewBox="0 0 300 300"
-              className="w-64 h-64 md:w-[400px] md:h-[400px] "
+              transition={{ duration: 8, ease: "linear", repeat: Infinity }}
+              viewBox="70 70 160 160"
+              className="w-40 h-40 md:w-48 md:h-48"
+              aria-hidden
             >
               <defs>
                 <path
@@ -156,22 +206,25 @@ const PortfolioPage = () => {
                 />
               </defs>
               <text fill="#000">
-                <textPath xlinkHref="#circlePath" className="text-xl">
-                  Full-stack, Typescript, MERN, Next.js,
+                {/* Sized so the text (~370 units) just fits the circle's
+                    377-unit circumference. Don't use textLength: Firefox
+                    ignores it on textPath and the ends overlap. */}
+                <textPath href="#circlePath" fontSize={18.5}>
+                  QA Lead · Frontend · Playwright · Next.js ·
                 </textPath>
               </text>
             </motion.svg>
             <Link
               href="/contact"
-              className="w-16 h-16 md:h-28 md:w-28 absolute top-0 left-0 right-0 bottom-0 m-auto bg-black text-white rounded-full flex items-center justify-center"
+              className="w-24 h-24 md:h-28 md:w-28 absolute inset-0 m-auto bg-black text-white rounded-full flex items-center justify-center hover:bg-gray-700 transition-colors"
             >
-              Hire Me
+              hire me
             </Link>
           </div>
-        </div>
+        </section>
       </div>
-    </motion.div>
-  );
-};
+    </div>
+  </motion.div>
+);
 
 export default PortfolioPage;

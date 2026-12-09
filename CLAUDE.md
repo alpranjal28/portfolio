@@ -39,7 +39,8 @@ Tailwind CSS 3, framer-motion, zustand.
 - `src/store/` — zustand stores (`cursorStore`, `navStore`).
 - `src/constants/` — `skills` (About page groups + cursor icons; titles are
   cursor keys) and `experiences` (About page timeline, newest first).
-- Portfolio projects are defined inline in `src/app/portfolio/page.tsx`.
+- `src/constants/` also holds the portfolio projects (`featuredProject`,
+  `projects`, newest first; `source` = GitHub repo).
 - About page: sections live in `src/components/about/sections.tsx`; the page
   adds a desktop sidebar (profile card + section progress via
   `useActiveSection`). Section ids: `about-me`, `skills`, `experience`, `next`.

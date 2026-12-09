@@ -160,3 +160,103 @@ export const CONTACT = {
 };
 
 export const SITE_URL = "https://www.altherius.in";
+
+/** Portfolio page projects. `featuredProject` gets the large card on top. */
+export type Project = {
+  title: string;
+  year: string;
+  summary: string;
+  highlights?: string[];
+  tags: string[];
+  /** Tags drawn solid black (e.g. testing tools), so the QA side stands out. */
+  highlightTags?: string[];
+  img: string;
+  live: string;
+  source?: string;
+};
+
+export const featuredProject: Project = {
+  title: "Draw.app",
+  year: "2025",
+  summary:
+    "A real-time collaborative whiteboard: sketch on a shared canvas and see everyone else's strokes appear live.",
+  highlights: [
+    "Turborepo monorepo: a Next.js app, an Express API and a WebSocket server sharing one Prisma + PostgreSQL layer.",
+    "52 Playwright spec files covering the canvas, the API and auth, run in CI on every push.",
+  ],
+  tags: [
+    "Next.js",
+    "TypeScript",
+    "WebSockets",
+    "Express",
+    "PostgreSQL",
+    "Prisma",
+    "Playwright",
+  ],
+  highlightTags: ["Playwright"],
+  img: "https://res.cloudinary.com/dn0nsms3w/image/upload/v1796666253/intro-v2_ep5n3k.png",
+  live: "https://draw.altherius.in/",
+  source: `${CONTACT.github}/mspaint`,
+};
+
+/** The rest, newest first. */
+export const projects: Project[] = [
+  {
+    title: "Portfolio 2",
+    year: "2024",
+    summary:
+      "An earlier take on this site, with a 3D globe, parallax scrolling and error monitoring.",
+    tags: ["Next.js", "TypeScript", "Framer Motion", "Three.js", "Sentry"],
+    img: "https://res.cloudinary.com/dn0nsms3w/image/upload/v1751717662/projects/Screenshot_2025-07-05_174402_vvxndk.png",
+    live: "https://refresh.altherius.in/",
+    source: `${CONTACT.github}/portfolio-refresh`,
+  },
+  {
+    title: "Multistep Form",
+    year: "2024",
+    summary:
+      "A card-style, multi-step form built from small reusable components.",
+    tags: ["Next.js", "React", "Tailwind CSS"],
+    img: "https://res.cloudinary.com/dn0nsms3w/image/upload/v1751716050/projects/Screenshot_2025-07-05_171620_igtasa.png",
+    live: "https://nablasol.altherius.in/",
+    source: `${CONTACT.github}/nablasol`,
+  },
+  {
+    title: "Food App",
+    year: "2024",
+    summary:
+      "Food ordering with Google sign-in, a cart and checkout, and images stored on Amazon S3.",
+    tags: ["Next.js", "MongoDB", "Tailwind CSS", "Amazon S3"],
+    img: "https://res.cloudinary.com/dn0nsms3w/image/upload/v1714972797/projects/food-app_fydlxj.png",
+    live: "https://food-app.altherius.in/",
+    source: `${CONTACT.github}/food-app`,
+  },
+  {
+    title: "Car Showcase",
+    year: "2024",
+    summary: "Browse and filter car listings pulled live from external APIs.",
+    tags: ["Next.js", "TypeScript", "Tailwind CSS"],
+    img: "https://res.cloudinary.com/dn0nsms3w/image/upload/v1719927625/projects/car-deals.png",
+    live: "https://car-deals-ruddy.vercel.app/",
+    source: `${CONTACT.github}/car-deals`,
+  },
+  {
+    title: "Airbnb clone",
+    year: "2023",
+    summary:
+      "A listings app in the MVC style: an Express server, MongoDB and server-rendered views.",
+    tags: ["Node.js", "Express", "MongoDB", "EJS"],
+    img: "https://res.cloudinary.com/dn0nsms3w/image/upload/v1714991378/projects/airlust_new_p2idmx.png",
+    live: "https://airlust.altherius.in",
+    source: `${CONTACT.github}/airbnb`,
+  },
+  {
+    title: "Spotify Clone",
+    year: "2023",
+    summary: "My first project: Spotify's interface rebuilt in plain HTML and CSS.",
+    tags: ["HTML", "CSS"],
+    img: "https://res.cloudinary.com/dn0nsms3w/image/upload/v1714991241/projects/spotifyclone_ujkoky.png",
+    live: "https://spot.altherius.in",
+    source: `${CONTACT.github}/spotify-clone`,
+  },
+];

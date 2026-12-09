@@ -23,7 +23,7 @@ Tailwind default palette only — no custom colors in `tailwind.config.ts`.
 | Accent | `bg-red-400`, `ring-red-400`, `text-red-600` | Small highlights only: skill dots, timeline nodes, dates |
 | Surface | `bg-white` | Cards/labels on the gradient (experience timeline) |
 | Muted text | `text-gray-600`, `text-gray-700` | Secondary labels (e.g. "404") |
-| Project cards | `bg-gradient-to-r` + one of `from-blue-300 to-violet-300`, `from-violet-300 to-purple-300`, `from-purple-300 to-red-300`, `from-red-300 to-blue-300` | Portfolio cards; rotate through in this order, white text on top |
+| Project gradients | `bg-gradient-to-br` + one of `from-blue-300 to-violet-300`, `from-violet-300 to-purple-300`, `from-purple-300 to-red-300`, `from-red-300 to-blue-300` | Frame behind project screenshots; rotate through in this order. Never put text on them: white on pastel is unreadable |
 | Overlays | `bg-black` | Page-transition curtains, mobile menu |
 
 Rules:
@@ -37,9 +37,10 @@ Font: **Inter** via `next/font` (set in `layout.tsx`). No other fonts.
 
 | Level | Classes | Example |
 |---|---|---|
-| Display | `text-6xl md:text-8xl` (bold optional), `tracking-wider` for big headlines | "My Works", 404 heading |
+| Display | `text-6xl md:text-8xl` (bold optional), `tracking-wider` for big headlines | 404 heading |
 | Hero headline | `text-4xl md:text-6xl font-semibold` | Home page |
-| Project title | `text-5xl xl:text-7xl font-bold tracking-wide` | Portfolio cards |
+| Page title | `font-bold text-4xl lg:text-5xl tracking-wide` **UPPERCASE** + a one-line `text-lg lg:text-xl` intro | MY WORK |
+| Project title | `text-3xl xl:text-5xl font-bold tracking-wide` (featured), `text-2xl font-bold` (grid card) | Portfolio |
 | Section title | `font-bold text-2xl lg:text-3xl` **UPPERCASE** | BIOGRAPHY, SKILLS, EXPERIENCE |
 | Sub-heading | `text-lg lg:text-xl font-medium capitalize` | Skill groups |
 | Body | `text-lg lg:text-xl` (long text), `md:text-xl lg:text-2xl` (hero intro) | |
@@ -92,7 +93,19 @@ black when selected.
 active = `bg-black text-white`.
 
 **Round CTA:** black circle with white text (`rounded-full bg-black text-white`),
-optionally inside a rotating text ring (portfolio "Hire Me").
+optionally inside a rotating text ring (portfolio "hire me"). Size the ring
+text with `fontSize` so it fits the circle's circumference; don't use
+`textLength`, which Firefox ignores on `textPath` (the ends overlap).
+
+**Project card** — white card (`bg-white rounded-xl p-4 md:p-5`), screenshot
+in a gradient frame (`aspect-[16/10]`, image `object-contain`), title + year
+(`text-red-600`), 1–2 sentence summary, tags, then **live site** (primary)
+and **source** (secondary) links with descriptive `aria-label`s. One
+featured project gets a wider two-column card on top with a few highlights.
+
+**Tag** (read-only tech list): a list item, not a button —
+`rounded px-2 py-0.5 text-xs md:text-sm font-medium ring-2 ring-black`;
+solid black for the one tag worth pointing at (e.g. Playwright).
 
 **White label card:** `bg-white p-3 font-semibold rounded-lg` (one corner
 squared toward its anchor, e.g. `rounded-s-lg rounded-b-lg`).
@@ -166,7 +179,7 @@ for coffee and never came back." Avoid corporate phrasing.
 | Two-column hero, buttons | `src/app/page.tsx` |
 | Section titles, chips, timeline, scroll hint | `src/components/about/sections.tsx` |
 | Sticky sidebar: profile card + section progress | `src/app/about/page.tsx` |
-| Gradient cards, snap scroll, round CTA | `src/app/portfolio/page.tsx` |
+| Featured card, project grid, tags, round CTA | `src/app/portfolio/page.tsx` |
 | Centered message page | `src/app/not-found.tsx` |
 | Form, topic chips, thank-you state | `src/app/contact/page.tsx` |
 | Profile card (About sidebar, contact page) | `src/components/profileCard.tsx` |

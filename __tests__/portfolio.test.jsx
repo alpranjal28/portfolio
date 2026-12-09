@@ -1,33 +1,53 @@
-import { render, screen } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
 import PortfolioPage from "../src/app/portfolio/page";
+import { featuredProject, projects } from "../src/constants";
 
 describe("PortfolioPage", () => {
-  it("renders the portfoliopage correctly", () => {
-    render(<PortfolioPage />);
+  beforeEach(() => render(<PortfolioPage />));
 
-    //check heading
-    expect(screen.getByText("My Works")).toBeInTheDocument();
-
-    //project titles
-    expect(screen.getByText("Draw.app")).toBeInTheDocument();
-    expect(screen.getByText("Portfolio 2")).toBeInTheDocument();
-    expect(screen.getByText("Multistep Form")).toBeInTheDocument();
-    expect(screen.getByText("Airbnb clone")).toBeInTheDocument();
-    expect(screen.getByText("Food App")).toBeInTheDocument();
-    expect(screen.getByText("Car Showcase")).toBeInTheDocument();
-    expect(screen.getByText("Spotify Clone")).toBeInTheDocument();
-
-    // Check for "Visit Project" links
-    const visitLinks = screen.getAllByText("Visit Project");
-    expect(visitLinks).toHaveLength(7); // Should have 7 projects
-
-    // Check for the footer section
-    expect(screen.getByText("Do you have a project ?")).toBeInTheDocument();
-    expect(screen.getByText("Hire Me")).toBeInTheDocument();
-
-    // Check for the circular text
+  it("renders the heading", () => {
     expect(
-      screen.getByText("Full-stack, Typescript, MERN, Next.js,")
+      screen.getByRole("heading", { level: 1, name: "MY WORK" })
     ).toBeInTheDocument();
+  });
+
+  it("features Draw.app with its highlights", () => {
+    const featured = document.querySelector('[data-test="featured-project"]');
+    const card = within(featured);
+    expect(card.getByRole("heading", { name: featuredProject.title })).toBeInTheDocument();
+    featuredProject.highlights.forEach((h) =>
+      expect(card.getByText(h)).toBeInTheDocument()
+    );
+  });
+
+  it("shows every other project as a card", () => {
+    const cards = document.querySelectorAll('[data-test="project-card"]');
+    expect(cards).toHaveLength(projects.length);
+    projects.forEach((project, i) => {
+      const card = within(cards[i]);
+      expect(card.getByRole("heading", { name: project.title })).toBeInTheDocument();
+      expect(card.getByText(project.year)).toBeInTheDocument();
+      project.tags.forEach((tag) => expect(card.getByText(tag)).toBeInTheDocument());
+    });
+  });
+
+  it("opens live sites and source code safely in a new tab", () => {
+    [featuredProject, ...projects].forEach((project) => {
+      const live = screen.getByRole("link", { name: `Live site: ${project.title} (opens in a new tab)` });
+      expect(live).toHaveAttribute("href", project.live);
+      expect(live).toHaveAttribute("target", "_blank");
+      expect(live).toHaveAttribute("rel", "noopener noreferrer");
+
+      const source = screen.getByRole("link", {
+        name: `Source code: ${project.title} on GitHub (opens in a new tab)`,
+      });
+      expect(source).toHaveAttribute("href", project.source);
+      expect(source).toHaveAttribute("rel", "noopener noreferrer");
+    });
+  });
+
+  it("ends with a hire me link to the contact page", () => {
+    expect(screen.getByText("HAVE A PROJECT IN MIND?")).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "hire me" })).toHaveAttribute("href", "/contact");
   });
 });
