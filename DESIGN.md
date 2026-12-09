@@ -159,7 +159,7 @@ Radius scale: `rounded` (chips, small), `rounded-lg` (buttons, cards),
 | Pattern | Spec |
 |---|---|
 | Page enter | Wrap every page: `initial={{ y: "-200vh" }} animate={{ y: "0%" }} transition={{ duration: 0.5 }}` on a `h-full` `motion.div` |
-| Route curtains | Handled by `TransitionProvider` (black panels, 0.4s easeOut). Don't add your own. |
+| Route curtains | Handled by `TransitionProvider` (black panels, 0.4s easeOut). They slide (`y`), never resize: animating `height` counts as layout shift (CLS) and re-lays out the page every frame. Don't add your own. |
 | Section reveal | `useInView(ref, { once: true })` → slide in from `x: "-100vw"` to `x: 0` |
 | Idle hint | Scroll-mouse icon bobbing: `opacity 0.2→1, y 0→10px`, `repeat: Infinity, duration: 3, easeInOut` |
 | Decorative spin | `rotate: 360`, `duration: 8, ease: "linear", repeat: Infinity` |
