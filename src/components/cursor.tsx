@@ -7,6 +7,7 @@ import {
   Clipboard,
   Contact,
   ExternalLink,
+  FileDown,
   House,
   SunMoon,
 } from "lucide-react";
@@ -127,6 +128,7 @@ export const Cursor = () => {
       {cursorOver === "copy" && <Clipboard />}
       {cursorOver === "external" && <ExternalLink />}
       {cursorOver === "theme" && <SunMoon />}
+      {cursorOver === "resume" && <FileDown />}
       {cursorOver === "javascript" && <JavaScript />}
       {cursorOver === "typescript" && <TypeScript />}
       {cursorOver === "html" && <Html5 />}

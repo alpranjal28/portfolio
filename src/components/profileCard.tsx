@@ -3,6 +3,7 @@
 import { useCopyEmail } from "@/components/copyEmail";
 import { Checked, Email, Github, Linkedin } from "@/components/icons";
 import { CONTACT } from "@/constants";
+import { FileText } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -73,6 +74,17 @@ export const ProfileCard = ({
         >
           <Github />
         </Link>
+        <a
+          about="resume"
+          href={CONTACT.resume}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Résumé (PDF)"
+          data-test="resume-link"
+          className="bg-ink text-paper p-2 rounded-full"
+        >
+          <FileText className="w-6 h-6" aria-hidden />
+        </a>
         {showSayHello && (
           <Link
             href="/contact"

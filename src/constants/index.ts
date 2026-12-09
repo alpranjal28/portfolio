@@ -103,10 +103,10 @@ export const experiences: Experience[] = [
     description:
       "QA Lead since July 2026, after joining as frontend developer in August 2025.",
     highlights: [
-      "Lead QA: test strategy, Playwright end-to-end suites and API testing",
-      "Architected the Next.js 15 dashboard with React Server Components",
-      "Cut redundant API calls with Zustand and encrypted local caching",
-      "Turned Figma designs into a reusable component library",
+      "Built and own a 400+ case Playwright regression suite covering order-to-cash and purchase-to-stock",
+      "Verify calculations end to end: totals, discounts, tax, invoice balances, credit notes and stock",
+      "Test multi-step flows through every status change, plus cross-app journeys via email and a supplier portal",
+      "Architected the Next.js 15 dashboard with React Server Components and a reusable component library",
     ],
     tags: ["Playwright", "Next.js", "TypeScript", "Zustand"],
     date: "Aug 2025 – Present",
@@ -157,6 +157,8 @@ export const CONTACT = {
   email: "alpranjal28@gmail.com",
   github: "https://github.com/alpranjal28",
   linkedin: "https://www.linkedin.com/in/pranjal-altherius-lakra/",
+  /** Public copy of the résumé (no phone number). Replace the file to update. */
+  resume: "/pranjal-lakra-resume.pdf",
 };
 
 export const SITE_URL = "https://www.altherius.in";

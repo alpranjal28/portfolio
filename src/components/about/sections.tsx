@@ -23,8 +23,9 @@ export const AboutBio = ({ id, className = "" }: SectionProps) => (
       <p>
         I&apos;m a QA Lead and frontend developer at Zendr. I joined in August
         2025 to build the Next.js dashboard and its component library, and since
-        July 2026 I&apos;ve led QA: test strategy, Playwright end-to-end tests
-        and API testing. Building software and then trying hard to break it
+        July 2026 I&apos;ve led QA: test strategy, a 400+ case Playwright
+        regression suite, calculation checks from invoices to stock levels, and
+        API testing. Building software and then trying hard to break it
         means I care about both halves: how it&apos;s made, and whether it holds
         up.
       </p>

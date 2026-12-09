@@ -34,6 +34,7 @@ describe("Homepage", () => {
     expect(screen.getByRole("link", { name: "view my work" })).toHaveAttribute("href", "/portfolio");
     expect(screen.getByRole("link", { name: "about me" })).toHaveAttribute("href", "/about");
     expect(screen.getByRole("link", { name: "contact me" })).toHaveAttribute("href", "/contact");
+    expect(screen.getByRole("link", { name: "résumé" })).toHaveAttribute("href", "/pranjal-lakra-resume.pdf");
   });
 
   it("teases the latest project", () => {

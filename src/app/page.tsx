@@ -3,9 +3,9 @@
 // Home: role-first headline, a short intro, the core stack as chips, and a
 // "latest work" teaser (the featured project). The portrait shrinks on phones
 // so the headline stays above the fold.
-import { coreSkills, featuredProject } from "@/constants";
+import { CONTACT, coreSkills, featuredProject } from "@/constants";
 import { motion } from "framer-motion";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, FileText } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -50,7 +50,7 @@ export default function Homepage() {
 
           <p className="md:text-xl lg:text-lg 2xl:text-xl">
             Hi, I&apos;m Pranjal. I build the Next.js dashboard at Zendr and lead
-            its QA, from test strategy to Playwright end-to-end suites. I came to
+            its QA, from test strategy to a 400+ case Playwright suite. I came to
             code from science, so I treat every feature like an experiment: test
             it, measure it, and trust the data.
           </p>
@@ -71,25 +71,36 @@ export default function Homepage() {
           </ul>
 
           {/* BUTTONS */}
-          <div className="flex flex-wrap gap-4">
+          <div className="flex flex-wrap gap-3">
             <Link
               href="/portfolio"
-              className="px-4 py-2 rounded-lg ring-2 ring-ink bg-ink text-paper hover:bg-ink-soft hover:ring-ink-soft transition-colors"
+              className="px-3.5 py-2 rounded-lg ring-2 ring-ink bg-ink text-paper hover:bg-ink-soft hover:ring-ink-soft transition-colors"
             >
               view my work
             </Link>
             <Link
               href="/about"
-              className="px-4 py-2 rounded-lg ring-2 ring-ink hover:bg-ink hover:text-paper transition-colors"
+              className="px-3.5 py-2 rounded-lg ring-2 ring-ink hover:bg-ink hover:text-paper transition-colors"
             >
               about me
             </Link>
             <Link
               href="/contact"
-              className="px-4 py-2 rounded-lg ring-2 ring-ink hover:bg-ink hover:text-paper transition-colors"
+              className="px-3.5 py-2 rounded-lg ring-2 ring-ink hover:bg-ink hover:text-paper transition-colors"
             >
               contact me
             </Link>
+            <a
+              about="resume"
+              href={CONTACT.resume}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="px-3.5 py-2 rounded-lg ring-2 ring-ink hover:bg-ink hover:text-paper transition-colors flex items-center gap-2"
+              data-test="resume-link"
+            >
+              <FileText className="w-4 h-4" aria-hidden />
+              résumé
+            </a>
           </div>
 
           {/* LATEST WORK */}

@@ -65,7 +65,7 @@ describe("AboutPage", () => {
     expect(screen.getByText("Libraries & UI")).toBeInTheDocument();
 
     // Experience highlights and closing call to action
-    expect(screen.getByText(/Lead QA: test strategy/)).toBeInTheDocument();
+    expect(screen.getByText(/Built and own a 400\+ case/)).toBeInTheDocument();
     expect(screen.getByRole("link", { name: /see the projects/i })).toHaveAttribute("href", "/portfolio");
     expect(screen.getByText("LIKE WHAT YOU SEE?")).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "contact me" })).toHaveAttribute("href", "/contact");

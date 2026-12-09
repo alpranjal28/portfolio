@@ -43,6 +43,9 @@ Tailwind CSS 3, framer-motion, zustand.
   cursor keys) and `experiences` (About page timeline, newest first).
 - `src/constants/` also holds the portfolio projects (`featuredProject`,
   `projects`, newest first; `source` = GitHub repo).
+- Résumé: `public/pranjal-lakra-resume.pdf` (public copy, no phone number),
+  linked via `CONTACT.resume` from the home buttons and `ProfileCard`.
+  To update, replace the file and keep the name.
 - About page: sections live in `src/components/about/sections.tsx`; the page
   adds a desktop sidebar (profile card + section progress via
   `useActiveSection`). Section ids: `about-me`, `skills`, `experience`, `next`.
