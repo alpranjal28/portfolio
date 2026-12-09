@@ -134,9 +134,9 @@ const PortfolioPage = () => (
           </p>
         </header>
 
-        {/* featured */}
-        <motion.article
-          {...reveal}
+        {/* featured: no scroll-triggered reveal. It sits at the top, already
+            moves in with the page, and must never get stuck invisible. */}
+        <article
           data-test="featured-project"
           className="bg-surface rounded-xl p-4 md:p-6 lg:p-8 grid lg:grid-cols-5 gap-6 lg:gap-10 items-center"
         >
@@ -171,7 +171,7 @@ const PortfolioPage = () => (
             <Tags tags={featured.tags} highlight={featured.highlightTags} />
             <ProjectLinks project={featured} />
           </div>
-        </motion.article>
+        </article>
 
         {/* grid */}
         <section

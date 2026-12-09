@@ -1,4 +1,4 @@
-import { render, screen, within } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import PortfolioPage from "../src/app/portfolio/page";
 import { featuredProject, projects } from "../src/constants";
 
@@ -32,6 +32,23 @@ describe("PortfolioPage", () => {
       featuredProject.video.mp4,
     ]);
     expect(within(featured).getByRole("button", { name: "Play preview" })).toBeInTheDocument();
+    // The still image sits underneath until the video plays.
+    expect(featured.querySelector('[data-test="video-fallback"]')).toHaveAttribute(
+      "src",
+      featuredProject.video.poster
+    );
+  });
+
+  it("keeps the still image when the video can't load", () => {
+    const featured = document.querySelector('[data-test="featured-project"]');
+    const sources = featured.querySelectorAll("video source");
+    fireEvent.error(sources[sources.length - 1]);
+    expect(featured.querySelector("video")).toBeNull();
+    expect(within(featured).queryByRole("button", { name: /preview/ })).toBeNull();
+    expect(within(featured).getByAltText(featuredProject.video.label)).toHaveAttribute(
+      "src",
+      featuredProject.video.poster
+    );
   });
 
   it("shows every other project as a card", () => {

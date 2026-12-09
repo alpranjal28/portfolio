@@ -120,8 +120,12 @@ and **source** (secondary) links with descriptive `aria-label`s. One
 featured project gets a wider two-column card on top with a few highlights.
 A project may set `video` (constants) to show a looping preview instead of the
 screenshot: muted, plays only on screen, poster under reduced motion, always
-with a pause button (`components/projectVideo.tsx`). Keep clips ~15s, 720p,
-WebM + MP4 under ~1 MB each, in `public/projects/`.
+with a pause button (`components/projectVideo.tsx`). The poster image always
+renders underneath; the video fades in only once it plays, and is dropped
+(image kept, with the label as alt) if it can't load. Keep clips ~15s, 720p,
+WebM + MP4 under ~1 MB each, in `public/projects/`. Don't put a
+scroll-triggered (`whileInView`) reveal on above-the-fold content: if the
+in-view check misses, it stays invisible.
 
 **Tag** (read-only tech list): a list item, not a button —
 `rounded px-2 py-0.5 text-xs md:text-sm font-medium ring-2 ring-ink`;
