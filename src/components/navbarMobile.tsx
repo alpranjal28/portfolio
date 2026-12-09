@@ -6,9 +6,12 @@ import Link from "next/link";
 import { Github, Linkedin } from "./icons";
 import { CopyEmail } from "./copyEmail";
 import { CONTACT } from "@/constants";
+import { ThemeToggle } from "./themeToggle";
 
 export const NavbarMobile = () => {
   const { isOpen, setIsOpen, toggle } = useNavStore();
+  // The open menu is a black overlay in both themes, so the "X" is white.
+  const lineColor = isOpen ? "bg-white" : "bg-ink";
 
   const topVariants = {
     closed: {
@@ -16,7 +19,6 @@ export const NavbarMobile = () => {
     },
     opened: {
       rotate: 45,
-      backgroundColor: "rgb(255,255,255)",
     },
   };
 
@@ -35,7 +37,6 @@ export const NavbarMobile = () => {
     },
     opened: {
       rotate: -45,
-      backgroundColor: "rgb(255,255,255)",
     },
   };
 
@@ -64,7 +65,8 @@ export const NavbarMobile = () => {
   };
 
   return (
-    <div className="md:hidden z-50">
+    <div className="md:hidden z-50 flex items-center gap-4">
+      <ThemeToggle />
       {/* HAMBURGER MENU BUTTON */}
       <button
         className="w-10 h-8 flex flex-col justify-between z-50 relative mr-4"
@@ -76,17 +78,17 @@ export const NavbarMobile = () => {
         <motion.div
           variants={topVariants}
           animate={isOpen ? "opened" : "closed"}
-          className="w-10 h-1 bg-black rounded origin-left"
+          className={`w-10 h-1 rounded origin-left transition-colors ${lineColor}`}
         ></motion.div>
         <motion.div
           variants={centerVariants}
           animate={isOpen ? "opened" : "closed"}
-          className="w-10 h-1 bg-black rounded"
+          className={`w-10 h-1 rounded transition-colors ${lineColor}`}
         ></motion.div>
         <motion.div
           variants={bottomVariants}
           animate={isOpen ? "opened" : "closed"}
-          className="w-10 h-1 bg-black rounded origin-left"
+          className={`w-10 h-1 rounded origin-left transition-colors ${lineColor}`}
         ></motion.div>
       </button>
 

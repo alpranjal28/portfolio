@@ -12,24 +12,36 @@ solid black interactive elements, generous whitespace, and motion everywhere
 
 ## 1. Color
 
-Tailwind default palette only — no custom colors in `tailwind.config.ts`.
+Two themes, **light by default**, toggled by `ThemeToggle` (navbar) and
+remembered in `localStorage`. Never hard-code black/white/gray for UI: use the
+theme colors below. Each is a CSS variable in `globals.css` (values are Tailwind
+palette colors) exposed as a Tailwind color in `tailwind.config.ts`, so one
+class works in both themes. To add one, define it in **both** `:root` and
+`.dark`.
 
-| Role | Classes | Used for |
-|---|---|---|
-| Page background | `bg-gradient-to-b from-blue-100 to-red-200` | Set once in `TransitionProvider`. Never set a page background yourself. |
-| Ink / primary | `bg-black`, `text-black`, `ring-black` | Primary buttons, active nav link, logo, timeline line, cursor icons |
-| On primary | `text-white` | Text on black |
-| Hover | `hover:bg-gray-700 hover:text-white` | Nav links, skill chips |
-| Accent | `bg-red-400`, `ring-red-400`, `text-red-600`, `decoration-red-400` | Small highlights only: skill dots, timeline nodes, dates, the wavy underline on the home headline |
-| Surface | `bg-white` | Cards/labels on the gradient (experience timeline) |
-| Muted text | `text-gray-600`, `text-gray-700` | Secondary labels (e.g. "404") |
-| Project gradients | `bg-gradient-to-br` + one of `from-blue-300 to-violet-300`, `from-violet-300 to-purple-300`, `from-purple-300 to-red-300`, `from-red-300 to-blue-300` | Frame behind project screenshots; rotate through in this order. Never put text on them: white on pastel is unreadable |
-| Overlays | `bg-black` | Page-transition curtains, mobile menu |
+| Role | Classes | Light | Dark | Used for |
+|---|---|---|---|---|
+| Page background | `bg-gradient-to-b from-page-from to-page-to` | blue-100 → red-200 | indigo-950 → rose-950 | Set once in `TransitionProvider`. Never set a page background yourself. |
+| Ink / primary | `bg-ink`, `text-ink`, `ring-ink` | black | zinc-100 | Text, primary buttons, active nav link, logo, timeline line, icon circles |
+| On primary | `text-paper` (`bg-paper` for the logo's inner box) | white | zinc-950 | Text on ink |
+| Hover | `hover:bg-ink-soft hover:text-paper` | gray-700 | zinc-300 | Nav links, ink buttons, chips |
+| Surface | `bg-surface` | white | zinc-900 | Cards and labels on the gradient |
+| Muted text | `text-muted`, `text-muted-strong` | gray-600 / gray-700 | zinc-400 / zinc-300 | Secondary labels, card body text |
+| Accent text | `text-accent` | red-600 | red-400 | Dates, error messages |
+| Accent | `bg-red-400`, `ring-red-400`, `decoration-red-400` | same in both | | Small highlights only: dots, timeline nodes, the wavy underline on the home headline |
+| Project gradients | `bg-gradient-to-br` + one of `from-blue-300 to-violet-300`, `from-violet-300 to-purple-300`, `from-purple-300 to-red-300`, `from-red-300 to-blue-300` | same in both | | Frame behind project screenshots; rotate through in this order. Never put text on them |
+| Overlays | `bg-black`, `text-white` (literal) | same in both | | Page-transition curtains, mobile menu, image labels |
 
 Rules:
 - Pastels are **300 or lighter**; saturated colors (500+) only as tiny accents.
-- Don't introduce dark sections (`zinc-900`, `slate-800`…) or blue→purple
-  button gradients.
+- Inline SVG strokes/fills use `currentColor`, never `#000`, so they follow the theme.
+- The custom cursor bubble is frosted glass in both themes: `bg-white/20
+  backdrop-blur-sm` in light, `bg-white/30 backdrop-blur-md` with white line
+  icons in dark. Don't go below ~30% white in dark: several brand icons are
+  black and need the lighter glass behind them.
+- Check every change in both themes. Use `dark:` variants only for one-offs;
+  anything reusable becomes a theme color.
+- No blue→purple button gradients.
 
 ## 2. Typography
 
@@ -73,55 +85,55 @@ Link and button labels are lowercase and conversational ("view my work",
 
 **Primary button / link**
 ```tsx
-<Link className="px-4 py-2 rounded-lg ring-2 ring-black bg-black text-white">view my work</Link>
+<Link className="px-4 py-2 rounded-lg ring-2 ring-ink bg-ink text-paper">view my work</Link>
 ```
 **Secondary button** — same, without the fill:
 ```tsx
-<Link className="px-4 py-2 rounded-lg ring-2 ring-black">contact me</Link>
+<Link className="px-4 py-2 rounded-lg ring-2 ring-ink">contact me</Link>
 ```
 **Chip** (skills, tags) — outlined by default; solid black only for the few
 items being highlighted (e.g. "Core stack"), so emphasis stays meaningful:
 ```tsx
-<button className="rounded px-3 py-1.5 text-sm lg:text-base ring-2 ring-black hover:bg-black hover:text-white transition-colors flex items-center gap-1.5">
+<button className="rounded px-3 py-1.5 text-sm lg:text-base ring-2 ring-ink hover:bg-ink hover:text-paper transition-colors flex items-center gap-1.5">
   <span className="w-2 h-2 rounded-full bg-red-400" /> label
 </button>
 ```
-Highlighted: `rounded-lg px-5 py-3 font-semibold bg-black text-white hover:bg-gray-700`.
+Highlighted: `rounded-lg px-5 py-3 font-semibold bg-ink text-paper hover:bg-ink-soft`.
 As a toggle (e.g. contact topics): same outlined chip, `aria-pressed`, solid
 black when selected.
 
 **Group label** (small index heading above a set of chips):
-`text-sm font-semibold uppercase tracking-wider text-gray-600`.
+`text-sm font-semibold uppercase tracking-wider text-muted`.
 
-**Nav link:** `rounded p-1 hover:bg-gray-700 hover:text-white transition-colors`,
-active = `bg-black text-white`.
+**Nav link:** `rounded p-1 hover:bg-ink-soft hover:text-paper transition-colors`,
+active = `bg-ink text-paper`.
 
-**Round CTA:** black circle with white text (`rounded-full bg-black text-white`),
+**Round CTA:** black circle with white text (`rounded-full bg-ink text-paper`),
 optionally inside a rotating text ring (portfolio "hire me"). Size the ring
 text with `fontSize` so it fits the circle's circumference; don't use
 `textLength`, which Firefox ignores on `textPath` (the ends overlap).
 
-**Project card** — white card (`bg-white rounded-xl p-4 md:p-5`), screenshot
+**Project card** — white card (`bg-surface rounded-xl p-4 md:p-5`), screenshot
 in a gradient frame (`aspect-[16/10]`, image `object-contain`), title + year
-(`text-red-600`), 1–2 sentence summary, tags, then **live site** (primary)
+(`text-accent`), 1–2 sentence summary, tags, then **live site** (primary)
 and **source** (secondary) links with descriptive `aria-label`s. One
 featured project gets a wider two-column card on top with a few highlights.
 
 **Tag** (read-only tech list): a list item, not a button —
-`rounded px-2 py-0.5 text-xs md:text-sm font-medium ring-2 ring-black`;
+`rounded px-2 py-0.5 text-xs md:text-sm font-medium ring-2 ring-ink`;
 solid black for the one tag worth pointing at (e.g. Playwright).
 
-**White label card:** `bg-white p-3 font-semibold rounded-lg` (one corner
+**White label card:** `bg-surface p-3 font-semibold rounded-lg` (one corner
 squared toward its anchor, e.g. `rounded-s-lg rounded-b-lg`).
 
-**Form** — white card (`bg-white rounded-xl p-6 md:p-8`), uppercase section
+**Form** — white card (`bg-surface rounded-xl p-6 md:p-8`), uppercase section
 title, every field wrapped in a `<label>` with a visible `text-sm
 font-semibold` caption:
 ```tsx
-<input className="w-full rounded-lg bg-white/60 ring-2 ring-black/10 focus:ring-black outline-none p-3 transition-shadow placeholder:text-gray-500" />
+<input className="w-full rounded-lg bg-surface/60 ring-2 ring-ink/10 focus:ring-ink outline-none p-3 transition-shadow placeholder:text-muted" />
 ```
 Submit is a full-width primary button; disable it and say "sending…" while
-busy. Status text: `text-green-700` / `text-red-600`, inside an
+busy. Status text: `text-green-700` / `text-accent`, inside an
 `aria-live="polite"` region.
 
 **Sidebar (desktop)** — a sticky `aside` (`w-80 xl:w-96`, `sticky top-16`) holding a

@@ -2,6 +2,34 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Theme colors as RGB channels (see tailwind.config.ts). Values are Tailwind
+   palette colors; light is the default, dark applies with `.dark` on <html>. */
+:root {
+  color-scheme: light;
+  --ink: 0 0 0; /* black */
+  --paper: 255 255 255; /* white */
+  --surface: 255 255 255; /* white */
+  --muted: 75 85 99; /* gray-600 */
+  --muted-strong: 55 65 81; /* gray-700 */
+  --ink-soft: 55 65 81; /* gray-700 */
+  --accent: 220 38 38; /* red-600 */
+  --page-from: 219 234 254; /* blue-100 */
+  --page-to: 254 202 202; /* red-200 */
+}
+
+.dark {
+  color-scheme: dark;
+  --ink: 244 244 245; /* zinc-100 */
+  --paper: 9 9 11; /* zinc-950 */
+  --surface: 24 24 27; /* zinc-900 */
+  --muted: 161 161 170; /* zinc-400 */
+  --muted-strong: 212 212 216; /* zinc-300 */
+  --ink-soft: 212 212 216; /* zinc-300 */
+  --accent: 248 113 113; /* red-400 */
+  --page-from: 30 27 75; /* indigo-950 */
+  --page-to: 76 5 25; /* rose-950 */
+}
+
 .scrollbar-hide {
   scrollbar-width: none; /* Firefox */
   -ms-overflow-style: none;  /* IE 10+ */

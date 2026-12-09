@@ -30,8 +30,8 @@ const Tags = ({ tags, highlight = [] }: { tags: string[]; highlight?: string[] }
     {tags.map((tag) => (
       <li
         key={tag}
-        className={`rounded px-2 py-0.5 text-xs md:text-sm font-medium ring-2 ring-black ${
-          highlight.includes(tag) ? "bg-black text-white" : ""
+        className={`rounded px-2 py-0.5 text-xs md:text-sm font-medium ring-2 ring-ink ${
+          highlight.includes(tag) ? "bg-ink text-paper" : ""
         }`}
       >
         {tag}
@@ -46,7 +46,7 @@ const ProjectLinks = ({ project }: { project: Project }) => (
       href={project.live}
       {...external}
       aria-label={`Live site: ${project.title} (opens in a new tab)`}
-      className="px-4 py-2 rounded-lg ring-2 ring-black bg-black text-white hover:bg-gray-700 hover:ring-gray-700 transition-colors flex items-center gap-1.5 text-sm md:text-base"
+      className="px-4 py-2 rounded-lg ring-2 ring-ink bg-ink text-paper hover:bg-ink-soft hover:ring-ink-soft transition-colors flex items-center gap-1.5 text-sm md:text-base"
     >
       live site <ArrowUpRight size={16} aria-hidden />
     </Link>
@@ -55,7 +55,7 @@ const ProjectLinks = ({ project }: { project: Project }) => (
         href={project.source}
         {...external}
         aria-label={`Source code: ${project.title} on GitHub (opens in a new tab)`}
-        className="px-4 py-2 rounded-lg ring-2 ring-black hover:bg-black hover:text-white transition-colors flex items-center gap-1.5 text-sm md:text-base"
+        className="px-4 py-2 rounded-lg ring-2 ring-ink hover:bg-ink hover:text-paper transition-colors flex items-center gap-1.5 text-sm md:text-base"
       >
         <Github size={16} aria-hidden /> source
       </Link>
@@ -118,7 +118,7 @@ const PortfolioPage = () => (
         <motion.article
           {...reveal}
           data-test="featured-project"
-          className="bg-white rounded-xl p-4 md:p-6 lg:p-8 grid lg:grid-cols-5 gap-6 lg:gap-10 items-center"
+          className="bg-surface rounded-xl p-4 md:p-6 lg:p-8 grid lg:grid-cols-5 gap-6 lg:gap-10 items-center"
         >
           <div className="lg:col-span-3">
             <Screenshot
@@ -129,7 +129,7 @@ const PortfolioPage = () => (
             />
           </div>
           <div className="lg:col-span-2 flex flex-col gap-4">
-            <p className="text-sm font-semibold uppercase tracking-wider text-gray-600 flex items-center gap-2">
+            <p className="text-sm font-semibold uppercase tracking-wider text-muted flex items-center gap-2">
               <span className="w-2 h-2 rounded-full bg-red-400" aria-hidden />
               featured · {featured.year}
             </p>
@@ -137,10 +137,10 @@ const PortfolioPage = () => (
               {featured.title}
             </h2>
             <p className="text-lg">{featured.summary}</p>
-            <ul className="flex flex-col gap-2 text-gray-700">
+            <ul className="flex flex-col gap-2 text-muted-strong">
               {featured.highlights?.map((h) => (
                 <li key={h} className="flex gap-2">
-                  <span className="mt-2 w-1.5 h-1.5 shrink-0 rounded-full bg-black" aria-hidden />
+                  <span className="mt-2 w-1.5 h-1.5 shrink-0 rounded-full bg-ink" aria-hidden />
                   {h}
                 </li>
               ))}
@@ -154,7 +154,7 @@ const PortfolioPage = () => (
         <section aria-labelledby="more-projects" className="flex flex-col gap-6">
           <h2
             id="more-projects"
-            className="text-sm font-semibold uppercase tracking-wider text-gray-600"
+            className="text-sm font-semibold uppercase tracking-wider text-muted"
           >
             more projects
           </h2>
@@ -164,7 +164,7 @@ const PortfolioPage = () => (
                 key={project.title}
                 {...reveal}
                 data-test="project-card"
-                className="bg-white rounded-xl p-4 md:p-5 flex flex-col gap-4 transition-shadow hover:shadow-xl"
+                className="bg-surface rounded-xl p-4 md:p-5 flex flex-col gap-4 transition-shadow hover:shadow-xl"
               >
                 <Screenshot
                   project={project}
@@ -173,11 +173,11 @@ const PortfolioPage = () => (
                 />
                 <div className="flex items-baseline justify-between gap-4">
                   <h3 className="text-2xl font-bold">{project.title}</h3>
-                  <span className="text-sm font-semibold text-red-600">
+                  <span className="text-sm font-semibold text-accent">
                     {project.year}
                   </span>
                 </div>
-                <p className="text-gray-700 grow">{project.summary}</p>
+                <p className="text-muted-strong grow">{project.summary}</p>
                 <Tags tags={project.tags} />
                 <ProjectLinks project={project} />
               </motion.li>
@@ -205,7 +205,7 @@ const PortfolioPage = () => (
                   d="M 150, 150 m -60, 0 a 60,60 0 0,1 120,0 a 60,60 0 0,1 -120,0 "
                 />
               </defs>
-              <text fill="#000">
+              <text fill="currentColor">
                 {/* Sized so the text (~370 units) just fits the circle's
                     377-unit circumference. Don't use textLength: Firefox
                     ignores it on textPath and the ends overlap. */}
@@ -216,7 +216,7 @@ const PortfolioPage = () => (
             </motion.svg>
             <Link
               href="/contact"
-              className="w-24 h-24 md:h-28 md:w-28 absolute inset-0 m-auto bg-black text-white rounded-full flex items-center justify-center hover:bg-gray-700 transition-colors"
+              className="w-24 h-24 md:h-28 md:w-28 absolute inset-0 m-auto bg-ink text-paper rounded-full flex items-center justify-center hover:bg-ink-soft transition-colors"
             >
               hire me
             </Link>

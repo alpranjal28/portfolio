@@ -31,11 +31,11 @@ const SectionProgress = ({ active }: { active: string }) => {
         {/* LINE */}
         <span
           aria-hidden
-          className="absolute left-[9px] top-2 bottom-2 w-1 rounded bg-gray-700/20"
+          className="absolute left-[9px] top-2 bottom-2 w-1 rounded bg-ink-soft/20"
         />
         <span
           aria-hidden
-          className="absolute left-[9px] top-2 w-1 rounded bg-gray-700 transition-all duration-300"
+          className="absolute left-[9px] top-2 w-1 rounded bg-ink-soft transition-all duration-300"
           style={{
             height: `calc(${(activeIndex / (ids.length - 1)) * 100}% - 1rem)`,
           }}
@@ -57,14 +57,14 @@ const SectionProgress = ({ active }: { active: string }) => {
               >
                 <span
                   className={`w-5 h-5 rounded-full ring-4 ring-red-400 transition-colors ${
-                    isActive || isPast ? "bg-red-400" : "bg-white"
+                    isActive || isPast ? "bg-red-400" : "bg-surface"
                   }`}
                 />
                 <span
                   className={`transition-colors ${
                     isActive
                       ? "font-semibold"
-                      : "text-gray-600 group-hover:text-black"
+                      : "text-muted group-hover:text-ink"
                   }`}
                 >
                   {label}

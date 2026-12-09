@@ -21,7 +21,7 @@ const TOPICS = [
 ];
 
 const inputClass =
-  "w-full rounded-lg bg-white/60 ring-2 ring-black/10 focus:ring-black outline-none p-3 transition-shadow placeholder:text-gray-500";
+  "w-full rounded-lg bg-surface/60 ring-2 ring-ink/10 focus:ring-ink outline-none p-3 transition-shadow placeholder:text-muted";
 
 const indiaTime = new Intl.DateTimeFormat("en-GB", {
   hour: "numeric",
@@ -133,7 +133,7 @@ const ContactPage = () => {
             message.
           </p>
           <ProfileCard showEmail showSayHello={false} className="max-w-md" />
-          <p className="flex items-center gap-2 text-gray-700">
+          <p className="flex items-center gap-2 text-muted-strong">
             <span className="w-2 h-2 shrink-0 rounded-full bg-red-400" />
             <span>
               I usually reply within a day or two
@@ -152,7 +152,7 @@ const ContactPage = () => {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -16 }}
                 role="status"
-                className="w-full max-w-lg flex flex-col gap-5 bg-white rounded-xl p-6 md:p-8"
+                className="w-full max-w-lg flex flex-col gap-5 bg-surface rounded-xl p-6 md:p-8"
                 data-test="contact-success"
               >
                 <h2 className="font-bold text-2xl lg:text-3xl uppercase">
@@ -164,14 +164,14 @@ const ContactPage = () => {
                 <div className="flex flex-wrap gap-4">
                   <Link
                     href="/portfolio"
-                    className="px-4 py-2 rounded-lg ring-2 ring-black bg-black text-white hover:bg-gray-700 hover:ring-gray-700 transition-colors"
+                    className="px-4 py-2 rounded-lg ring-2 ring-ink bg-ink text-paper hover:bg-ink-soft hover:ring-ink-soft transition-colors"
                   >
                     see my work meanwhile
                   </Link>
                   <button
                     type="button"
                     onClick={startOver}
-                    className="px-4 py-2 rounded-lg ring-2 ring-black hover:bg-black hover:text-white transition-colors"
+                    className="px-4 py-2 rounded-lg ring-2 ring-ink hover:bg-ink hover:text-paper transition-colors"
                   >
                     send another
                   </button>
@@ -184,7 +184,7 @@ const ContactPage = () => {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -16 }}
                 onSubmit={sendEmail}
-                className="w-full max-w-lg flex flex-col gap-4 bg-white rounded-xl p-6 md:p-8"
+                className="w-full max-w-lg flex flex-col gap-4 bg-surface rounded-xl p-6 md:p-8"
                 data-test="contact-form"
               >
                 <h2 className="font-bold text-2xl lg:text-3xl uppercase">
@@ -195,7 +195,7 @@ const ContactPage = () => {
                 <fieldset className="flex flex-col gap-2">
                   <legend className="text-sm font-semibold mb-2">
                     What&apos;s it about?{" "}
-                    <span className="font-normal text-gray-600">(optional)</span>
+                    <span className="font-normal text-muted">(optional)</span>
                   </legend>
                   <div className="flex flex-wrap gap-2">
                     {TOPICS.map((t) => {
@@ -206,10 +206,10 @@ const ContactPage = () => {
                           type="button"
                           aria-pressed={selected}
                           onClick={() => setTopic(selected ? null : t)}
-                          className={`rounded px-3 py-1.5 text-sm ring-2 ring-black transition-colors flex items-center gap-1.5 ${
+                          className={`rounded px-3 py-1.5 text-sm ring-2 ring-ink transition-colors flex items-center gap-1.5 ${
                             selected
-                              ? "bg-black text-white"
-                              : "hover:bg-black hover:text-white"
+                              ? "bg-ink text-paper"
+                              : "hover:bg-ink hover:text-paper"
                           }`}
                         >
                           <span className="w-2 h-2 rounded-full bg-red-400" />
@@ -225,7 +225,7 @@ const ContactPage = () => {
                 <label className="flex flex-col gap-2">
                   <span className="text-sm font-semibold">
                     Name{" "}
-                    <span className="font-normal text-gray-600">(optional)</span>
+                    <span className="font-normal text-muted">(optional)</span>
                   </span>
                   <input
                     type="text"
@@ -274,7 +274,7 @@ const ContactPage = () => {
 
                 <div aria-live="polite" className="text-sm font-semibold empty:-mb-4">
                   {status === "error" && (
-                    <p className="text-red-600">
+                    <p className="text-accent">
                       Something went wrong. Please try again or email me
                       directly.
                     </p>
@@ -285,7 +285,7 @@ const ContactPage = () => {
                   type="submit"
                   whileTap={{ scale: 0.98 }}
                   disabled={status === "sending"}
-                  className="px-4 py-3 rounded-lg ring-2 ring-black bg-black text-white hover:bg-gray-700 hover:ring-gray-700 transition-colors disabled:opacity-60 disabled:cursor-wait"
+                  className="px-4 py-3 rounded-lg ring-2 ring-ink bg-ink text-paper hover:bg-ink-soft hover:ring-ink-soft transition-colors disabled:opacity-60 disabled:cursor-wait"
                 >
                   {status === "sending" ? "sending…" : "send message"}
                 </motion.button>

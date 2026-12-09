@@ -32,7 +32,7 @@ export default function NotFound() {
 
   return (
     <div className="h-full flex flex-col items-center justify-center gap-6 px-4 text-center">
-      <p className="text-xl font-semibold tracking-widest text-gray-600">404</p>
+      <p className="text-xl font-semibold tracking-widest text-muted">404</p>
       <div
         className={`flex flex-col gap-4 transition-opacity duration-300 ${
           message ? "opacity-100" : "opacity-0"
@@ -47,7 +47,7 @@ export default function NotFound() {
       </div>
       <Link
         href="/"
-        className="px-4 py-2 rounded-lg ring-2 ring-black bg-black text-white"
+        className="px-4 py-2 rounded-lg ring-2 ring-ink bg-ink text-paper"
       >
         take me home
       </Link>

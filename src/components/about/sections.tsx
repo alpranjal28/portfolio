@@ -53,11 +53,11 @@ export const AboutBio = ({ id, className = "" }: SectionProps) => (
     >
       <path
         d="M5 15C5 16.8565 5.73754 18.6371 7.05029 19.9498C8.36305 21.2626 10.1435 21.9999 12 21.9999C13.8565 21.9999 15.637 21.2626 16.9498 19.9498C18.2625 18.6371 19 16.8565 19 15V9C19 7.14348 18.2625 5.36305 16.9498 4.05029C15.637 2.73754 13.8565 2 12 2C10.1435 2 8.36305 2.73754 7.05029 4.05029C5.73754 5.36305 5 7.14348 5 9V15Z"
-        stroke="#000000"
+        stroke="currentColor"
         strokeWidth="1"
       ></path>
-      <path d="M12 6V14" stroke="#000000" strokeWidth="1"></path>
-      <path d="M15 11L12 14L9 11" stroke="#000000" strokeWidth="1"></path>
+      <path d="M12 6V14" stroke="currentColor" strokeWidth="1"></path>
+      <path d="M15 11L12 14L9 11" stroke="currentColor" strokeWidth="1"></path>
     </motion.svg>
   </div>
 );
@@ -100,7 +100,7 @@ export const AboutSkills = ({
           {coreSkills.map((title) => (
             <button
               key={title}
-              className="rounded-lg px-5 py-3 text-base lg:text-lg font-semibold cursor-pointer bg-black text-white hover:bg-gray-700 transition-colors flex items-center gap-2"
+              className="rounded-lg px-5 py-3 text-base lg:text-lg font-semibold cursor-pointer bg-ink text-paper hover:bg-ink-soft transition-colors flex items-center gap-2"
               about={title}
             >
               <span className="w-2.5 h-2.5 rounded-full bg-red-400"></span>
@@ -119,14 +119,14 @@ export const AboutSkills = ({
         {/* Group skills by type */}
         {Object.entries(groups).map(([type, skillsOfType]) => (
           <div key={type} className="mb-4">
-            <h3 className="text-sm font-semibold uppercase tracking-wider text-gray-600 mb-3">
+            <h3 className="text-sm font-semibold uppercase tracking-wider text-muted mb-3">
               {skillGroupLabels[type] ?? type}
             </h3>
             <div className="flex flex-wrap gap-2">
               {skillsOfType.map((skill) => (
                 <button
                   key={skill.title}
-                  className="rounded px-3 py-1.5 text-sm lg:text-base cursor-pointer ring-2 ring-black hover:bg-black hover:text-white transition-colors flex items-center gap-1.5"
+                  className="rounded px-3 py-1.5 text-sm lg:text-base cursor-pointer ring-2 ring-ink hover:bg-ink hover:text-paper transition-colors flex items-center gap-1.5"
                   about={skill.title}
                 >
                   <span className="w-2 h-2 rounded-full bg-red-400"></span>
@@ -151,11 +151,11 @@ export const AboutSkills = ({
       >
         <path
           d="M5 15C5 16.8565 5.73754 18.6371 7.05029 19.9498C8.36305 21.2626 10.1435 21.9999 12 21.9999C13.8565 21.9999 15.637 21.2626 16.9498 19.9498C18.2625 18.6371 19 16.8565 19 15V9C19 7.14348 18.2625 5.36305 16.9498 4.05029C15.637 2.73754 13.8565 2 12 2C10.1435 2 8.36305 2.73754 7.05029 4.05029C5.73754 5.36305 5 7.14348 5 9V15Z"
-          stroke="#000000"
+          stroke="currentColor"
           strokeWidth="1"
         ></path>
-        <path d="M12 6V14" stroke="#000000" strokeWidth="1"></path>
-        <path d="M15 11L12 14L9 11" stroke="#000000" strokeWidth="1"></path>
+        <path d="M12 6V14" stroke="currentColor" strokeWidth="1"></path>
+        <path d="M15 11L12 14L9 11" stroke="currentColor" strokeWidth="1"></path>
       </motion.svg>
     </div>
   );
@@ -197,14 +197,14 @@ export const AboutExperience = ({ id, className = "" }: SectionProps) => {
               <div className="flex-1 pl-4 pb-8 order-last md:flex-none md:w-1/3 md:pl-0 md:order-none lg:flex-1 lg:w-auto lg:pl-4 lg:order-last">
                 {/* JOB TITLE (corner nearest the line stays square) */}
                 <div
-                  className={`bg-white p-3 font-semibold rounded-b-lg rounded-tr-lg ${
+                  className={`bg-surface p-3 font-semibold rounded-b-lg rounded-tr-lg ${
                     onLeft
                       ? "md:rounded-tr-none md:rounded-tl-lg lg:rounded-tr-lg lg:rounded-tl-none"
                       : ""
                   }`}
                 >
                   {item.title}
-                  <span className="block text-sm font-normal text-gray-600">
+                  <span className="block text-sm font-normal text-muted">
                     {item.org}
                   </span>
                 </div>
@@ -236,17 +236,17 @@ export const AboutExperience = ({ id, className = "" }: SectionProps) => {
                 {item.link && (
                   <Link
                     href={item.link.url}
-                    className="inline-block mx-3 mt-3 text-sm font-semibold underline underline-offset-4 decoration-red-400 decoration-2 hover:decoration-black"
+                    className="inline-block mx-3 mt-3 text-sm font-semibold underline underline-offset-4 decoration-red-400 decoration-2 hover:decoration-ink"
                   >
                     {item.link.label} →
                   </Link>
                 )}
                 {/* JOB DATE */}
-                <div className="p-3 text-red-600 text-sm font-semibold">
+                <div className="p-3 text-accent text-sm font-semibold">
                   {item.date}
                 </div>
                 {/* JOB LOCATION */}
-                <div className="p-3 w-fit rounded bg-white text-sm font-semibold">
+                <div className="p-3 w-fit rounded bg-surface text-sm font-semibold">
                   {item.location}
                 </div>
               </div>
@@ -264,9 +264,9 @@ export const AboutExperience = ({ id, className = "" }: SectionProps) => {
                 {/* CENTER */}
                 <div className="w-6 md:w-1/6 lg:w-6 shrink-0 flex justify-center order-first md:order-none lg:order-first">
                   {/* LINE */}
-                  <div className="w-1 h-full bg-gray-700 rounded relative flex justify-center">
+                  <div className="w-1 h-full bg-ink-soft rounded relative flex justify-center">
                     {/* LINE CIRCLE */}
-                    <div className="-top-2 absolute w-5 h-5 rounded-full ring-4 ring-red-400 bg-white"></div>
+                    <div className="-top-2 absolute w-5 h-5 rounded-full ring-4 ring-red-400 bg-surface"></div>
                   </div>
                 </div>
                 {onLeft ? spacer : card}
@@ -291,13 +291,13 @@ export const AboutCta = ({ id, className = "" }: SectionProps) => (
     <div className="flex flex-wrap gap-4">
       <Link
         href="/portfolio"
-        className="px-4 py-2 rounded-lg ring-2 ring-black bg-black text-white hover:bg-gray-700 hover:ring-gray-700 transition-colors"
+        className="px-4 py-2 rounded-lg ring-2 ring-ink bg-ink text-paper hover:bg-ink-soft hover:ring-ink-soft transition-colors"
       >
         view my work
       </Link>
       <Link
         href="/contact"
-        className="px-4 py-2 rounded-lg ring-2 ring-black hover:bg-black hover:text-white transition-colors"
+        className="px-4 py-2 rounded-lg ring-2 ring-ink hover:bg-ink hover:text-paper transition-colors"
       >
         contact me
       </Link>

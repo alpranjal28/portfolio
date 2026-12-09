@@ -2,7 +2,7 @@ import { CheckCheck } from "lucide-react";
 
 export const Linkedin = ({ color }: { color?: string }) => {
   return (
-    <div className="bg-black p-2 rounded-full">
+    <div className="bg-ink text-paper p-2 rounded-full">
       <svg
         xmlns="http://www.w3.org/2000/svg"
         width="24"
@@ -25,7 +25,7 @@ export const Linkedin = ({ color }: { color?: string }) => {
 };
 export const Email = ({ color }: { color?: string }) => {
   return (
-    <div className="bg-black p-2 rounded-full">
+    <div className="bg-ink text-paper p-2 rounded-full">
       <svg
         xmlns="http://www.w3.org/2000/svg"
         width="24"
@@ -47,14 +47,14 @@ export const Email = ({ color }: { color?: string }) => {
 };
 export const Checked = ({ color }: { color?: string }) => {
   return (
-    <div className="bg-black p-2 rounded-full">
+    <div className="bg-ink text-paper p-2 rounded-full">
       <CheckCheck height="24" width="24" color="#22c55e" />
     </div>
   );
 };
 export const Github = ({ color }: { color?: string }) => {
   return (
-    <div className="bg-black p-2 rounded-full">
+    <div className="bg-ink text-paper p-2 rounded-full">
       <svg
         xmlns="http://www.w3.org/2000/svg"
         width="24"
@@ -76,7 +76,7 @@ export const Github = ({ color }: { color?: string }) => {
 };
 export const Close = ({ color }: { color?: string }) => {
   return (
-    <div className="bg-black p-2 rounded-full">
+    <div className="bg-ink text-paper p-2 rounded-full">
       <svg
         xmlns="http://www.w3.org/2000/svg"
         width="24"

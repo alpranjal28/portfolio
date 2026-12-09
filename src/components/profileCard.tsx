@@ -21,9 +21,9 @@ export const ProfileCard = ({
 }: ProfileCardProps) => {
   const { copied, copy } = useCopyEmail();
   return (
-    <div className={`bg-white rounded-xl p-6 flex flex-col gap-5 ${className}`}>
+    <div className={`bg-surface rounded-xl p-6 flex flex-col gap-5 ${className}`}>
       <div className="flex items-center gap-4">
-        <div className="relative w-16 h-16 shrink-0 rounded-full overflow-hidden ring-2 ring-black bg-blue-100">
+        <div className="relative w-16 h-16 shrink-0 rounded-full overflow-hidden ring-2 ring-ink bg-blue-100">
           <Image
             src="/hero.png"
             alt=""
@@ -34,12 +34,12 @@ export const ProfileCard = ({
         </div>
         <div>
           <p className="font-bold text-xl">Pranjal Lakra</p>
-          <p className="text-sm text-gray-600">Based in India · Remote</p>
+          <p className="text-sm text-muted">Based in India · Remote</p>
         </div>
       </div>
       <div>
         <p className="font-semibold">QA Lead &amp; Frontend Developer</p>
-        <p className="text-sm text-gray-600">at Zendr</p>
+        <p className="text-sm text-muted">at Zendr</p>
       </div>
       <div className="flex flex-wrap items-center gap-3">
         <button
@@ -49,12 +49,12 @@ export const ProfileCard = ({
           onClick={copy}
           className={
             showEmail
-              ? "w-full sm:w-auto flex items-center gap-2 rounded-lg ring-2 ring-black p-1 pr-4 hover:bg-black hover:text-white transition-colors"
+              ? "w-full sm:w-auto flex items-center gap-2 rounded-lg ring-2 ring-ink p-1 pr-4 hover:bg-ink hover:text-paper transition-colors"
               : undefined
           }
           data-test="contact-email-copy-button"
         >
-          {copied ? <Checked /> : <Email color="white" />}
+          {copied ? <Checked /> : <Email />}
           {showEmail && <span className="text-sm">{CONTACT.email}</span>}
         </button>
         <Link
@@ -63,7 +63,7 @@ export const ProfileCard = ({
           rel="noopener noreferrer"
           aria-label="LinkedIn"
         >
-          <Linkedin color="white" />
+          <Linkedin />
         </Link>
         <Link
           href={CONTACT.github}
@@ -71,12 +71,12 @@ export const ProfileCard = ({
           rel="noopener noreferrer"
           aria-label="GitHub"
         >
-          <Github color="white" />
+          <Github />
         </Link>
         {showSayHello && (
           <Link
             href="/contact"
-            className="ml-auto px-4 py-2 rounded-lg ring-2 ring-black bg-black text-white text-sm hover:bg-gray-700 hover:ring-gray-700 transition-colors"
+            className="ml-auto px-4 py-2 rounded-lg ring-2 ring-ink bg-ink text-paper text-sm hover:bg-ink-soft hover:ring-ink-soft transition-colors"
           >
             say hello
           </Link>

@@ -8,6 +8,7 @@ import {
   Contact,
   ExternalLink,
   House,
+  SunMoon,
 } from "lucide-react";
 import {
   AppWrite,
@@ -112,7 +113,7 @@ export const Cursor = () => {
 
   return (
     <motion.div
-      className="fixed h-12 w-12 flex items-center justify-center rounded-full border-2 border-zinc-950/30 z-40 overflow-hidden backdrop-blur-sm bg-white/20"
+      className="fixed h-12 w-12 flex items-center justify-center rounded-full border-2 border-black/30 z-40 overflow-hidden backdrop-blur-sm bg-white/20 text-black dark:backdrop-blur-md dark:bg-white/30 dark:border-white/40 dark:text-white"
       animate={{
         x: position.x,
         y: position.y,
@@ -125,6 +126,7 @@ export const Cursor = () => {
       {cursorOver === "portfolio" && <BriefcaseBusiness />}
       {cursorOver === "copy" && <Clipboard />}
       {cursorOver === "external" && <ExternalLink />}
+      {cursorOver === "theme" && <SunMoon />}
       {cursorOver === "javascript" && <JavaScript />}
       {cursorOver === "typescript" && <TypeScript />}
       {cursorOver === "html" && <Html5 />}
@@ -133,7 +135,7 @@ export const Cursor = () => {
       {cursorOver === "tailwind" && <Tailwind />}
       {cursorOver === "next.js" && <NextJs />}
       {cursorOver === "linux" && <Linux />}
-      {cursorOver === "github" && <Github color="white" />}
+      {cursorOver === "github" && <Github />}
       {cursorOver === "mongodb" && <Mongo1 />}
       {cursorOver === "postgresql" && <Postgres />}
       {cursorOver === "bootstrap" && <Bootstrap />}

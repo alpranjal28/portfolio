@@ -20,7 +20,9 @@ Tailwind CSS 3, framer-motion, zustand.
   and never be taller — no `h-screen`/`100vh` inside pages.
 - Wrap each page in the standard enter animation
   (`motion.div`, `y: "-200vh" → "0%"`, 0.5s).
-- Black primary, pastel gradients, red-400 accents; no dark-theme sections.
+- Light/dark themes (light default, toggle in the navbar): use the theme
+  colors (`ink`, `paper`, `surface`, `muted`, `accent`…), never literal
+  black/white/gray, and check both themes. Pastel gradients, red-400 accents.
 - Clickable things are `<Link>`/`<button>` so the custom cursor picks them up;
   use `about="copy"` / `about="<tech>"` for cursor icons.
 - Icon-only links/buttons need an `aria-label`; external links get
@@ -53,6 +55,11 @@ Tailwind CSS 3, framer-motion, zustand.
 
 ## Gotchas
 
+- **Theme:** `THEME_SCRIPT` (`components/themeScript.ts`) is inlined in
+  `<head>` to apply a saved dark theme before paint; `<html>` has
+  `suppressHydrationWarning` for it. Keep the script in that plain module, not
+  the `"use client"` toggle (a server component would import a reference).
+  Tailwind config changes need a dev-server restart.
 - **Static export:** no server actions or runtime server code. Route
   handlers only as build-time `GET` with `dynamic = "force-static"`
   (like `og.png`). Anything random/time-based must run on the client (`useEffect`),

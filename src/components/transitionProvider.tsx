@@ -23,7 +23,7 @@ const TransitionProvider = ({
       <AnimatePresence mode="wait">
         <div
           key={pathname}
-          className="w-screen h-screen bg-gradient-to-b from-blue-100 to-red-200"
+          className="w-screen h-screen bg-gradient-to-b from-page-from to-page-to"
         >
           <motion.div
             className="h-screen w-screen fixed bg-black top-0 rounded-b-[100px] z-40"
@@ -36,7 +36,7 @@ const TransitionProvider = ({
             }
           />
           {/* <motion.div
-          className="fized m-auto top-0 bottom-0 left-0 right-0 text-white cursor-default text-8xl z-50 w-fit h-fit"
+          className="fized m-auto top-0 bottom-0 left-0 right-0 text-paper cursor-default text-8xl z-50 w-fit h-fit"
           initial={{ opacity: 1 }}
           animate={{ opacity: 0 }}
           exit={{ opacity: 0 }}

@@ -10,8 +10,8 @@ const NavLink = ({ link }: NavLinkProps) => {
 
   return (
     <Link
-      className={`rounded p-1 hover:bg-gray-700 hover:text-white transition-colors duration-100 ${
-        isActive ? "bg-black text-white" : ""
+      className={`rounded p-1 hover:bg-ink-soft hover:text-paper transition-colors duration-100 ${
+        isActive ? "bg-ink text-paper" : ""
       }`}
       href={link.url}
       aria-current={isActive ? "page" : undefined}

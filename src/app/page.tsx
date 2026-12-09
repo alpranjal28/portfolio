@@ -62,7 +62,7 @@ export default function Homepage() {
                 <button
                   type="button"
                   about={title}
-                  className="rounded-lg px-3 py-1.5 text-sm 2xl:text-base font-semibold bg-black text-white hover:bg-gray-700 transition-colors"
+                  className="rounded-lg px-3 py-1.5 text-sm 2xl:text-base font-semibold bg-ink text-paper hover:bg-ink-soft transition-colors"
                 >
                   {title}
                 </button>
@@ -74,19 +74,19 @@ export default function Homepage() {
           <div className="flex flex-wrap gap-4">
             <Link
               href="/portfolio"
-              className="px-4 py-2 rounded-lg ring-2 ring-black bg-black text-white hover:bg-gray-700 hover:ring-gray-700 transition-colors"
+              className="px-4 py-2 rounded-lg ring-2 ring-ink bg-ink text-paper hover:bg-ink-soft hover:ring-ink-soft transition-colors"
             >
               view my work
             </Link>
             <Link
               href="/about"
-              className="px-4 py-2 rounded-lg ring-2 ring-black hover:bg-black hover:text-white transition-colors"
+              className="px-4 py-2 rounded-lg ring-2 ring-ink hover:bg-ink hover:text-paper transition-colors"
             >
               about me
             </Link>
             <Link
               href="/contact"
-              className="px-4 py-2 rounded-lg ring-2 ring-black hover:bg-black hover:text-white transition-colors"
+              className="px-4 py-2 rounded-lg ring-2 ring-ink hover:bg-ink hover:text-paper transition-colors"
             >
               contact me
             </Link>
@@ -96,7 +96,7 @@ export default function Homepage() {
           <Link
             href="/portfolio"
             data-test="latest-work"
-            className="group self-start max-w-md flex items-center gap-4 rounded-lg bg-white p-2 pr-4 hover:shadow-lg transition-shadow"
+            className="group self-start max-w-md flex items-center gap-4 rounded-lg bg-surface p-2 pr-4 hover:shadow-lg transition-shadow"
           >
             <span className="relative shrink-0 w-24 aspect-[16/10] rounded bg-gradient-to-br from-blue-300 to-violet-300 overflow-hidden">
               <Image
@@ -111,11 +111,11 @@ export default function Homepage() {
               />
             </span>
             <span className="flex flex-col text-sm">
-              <span className="text-xs font-semibold uppercase tracking-wider text-gray-600">
+              <span className="text-xs font-semibold uppercase tracking-wider text-muted">
                 latest work
               </span>
               <span className="font-semibold">{featuredProject.title}</span>
-              <span className="text-gray-700">
+              <span className="text-muted-strong">
                 A real-time whiteboard with 52 Playwright specs
               </span>
             </span>

@@ -31,7 +31,7 @@ export const CopyEmail = () => {
 
   return (
     <button type="button" about="copy" aria-label="Copy email" onClick={copy}>
-      {copied ? <Checked /> : <Email color="white" />}
+      {copied ? <Checked /> : <Email />}
     </button>
   );
 };

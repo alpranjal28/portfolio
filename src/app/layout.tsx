@@ -4,6 +4,7 @@ import "./globals.css";
 import { baseOpenGraph } from "./sharedMetadata";
 import { SITE_URL } from "@/constants";
 import TransitionProvider from "@/components/transitionProvider";
+import { THEME_SCRIPT } from "@/components/themeScript";
 import { GoogleAnalytics } from "@next/third-parties/google";
 import { Bounce, ToastContainer } from "react-toastify";
 import { Cursor } from "@/components/cursor";
@@ -46,8 +47,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body className={inter.className}>
+    // suppressHydrationWarning: THEME_SCRIPT may add `dark` before hydration.
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+      </head>
+      <body className={`${inter.className} text-ink bg-page-from`}>
         <ToastContainer
           position="bottom-right"
           autoClose={1000}

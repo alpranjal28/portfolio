@@ -4,6 +4,7 @@ import { Github, Linkedin } from "./icons";
 import { CopyEmail } from "./copyEmail";
 import { CONTACT } from "@/constants";
 import { NavbarMobile } from "./navbarMobile";
+import { ThemeToggle } from "./themeToggle";
 
 export const links = [
   { url: "/", title: "Home" },
@@ -28,10 +29,10 @@ const Navbar = () => {
       <div className="md:hidden lg:flex xl:w-1/3 xl:justify-center">
         <Link
           href="/"
-          className="text-sm bg-black rounded-md p-1 font-semibold flex items-center justify-center"
+          className="text-sm bg-ink rounded-md p-1 font-semibold flex items-center justify-center"
         >
-          <span className="text-white mr-1">Pranjal</span>
-          <span className="w-12 h-8 rounded bg-white text-black flex items-center justify-center">
+          <span className="text-paper mr-1">Pranjal</span>
+          <span className="w-12 h-8 rounded bg-paper text-ink flex items-center justify-center">
             Lakra
           </span>
         </Link>
@@ -39,13 +40,14 @@ const Navbar = () => {
 
       {/* SOCIAL */}
       <div className="hidden md:flex justify-end gap-4 w-1/3 items-center container">
+        <ThemeToggle />
         <Link
           href={CONTACT.github}
           target="_blank"
           rel="noopener noreferrer"
           aria-label="GitHub"
         >
-          <Github color="white" />
+          <Github />
         </Link>
         <Link
           href={CONTACT.linkedin}
@@ -53,7 +55,7 @@ const Navbar = () => {
           rel="noopener noreferrer"
           aria-label="LinkedIn"
         >
-          <Linkedin color="white" />
+          <Linkedin />
         </Link>
         <CopyEmail />
       </div>
