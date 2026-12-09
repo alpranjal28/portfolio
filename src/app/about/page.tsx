@@ -47,26 +47,32 @@ const AboutPage = () => {
             {/* BIOGRAPHY TITLE */}
             <h1 className="top-0 font-bold text-2xl lg:text-3xl">BIOGRAPHY</h1>
             {/* BIOGRAPHY DESCRIPTION */}
-            <p className="text-lg lg:text-xl">
-              &nbsp;&nbsp;&nbsp;&nbsp; With an M.Sc. in Plant Biotechnology, I
-              began my journey exploring the intersection of science and
-              technology. Driven by a love for analytical problem-solving, I
-              transitioned into full-stack web development—where creativity
-              meets logic. Over the past year, I&apos;ve built and deployed
-              multiple real-world applications, working extensively with
-              TypeScript, Next.js, React, Node.js, Express, PostgreSQL, MongoDB,
-              Tailwind CSS, WebSocket, and AWS. <br /> <br />{" "}
-              &nbsp;&nbsp;&nbsp;&nbsp; From a real-time drawing tool (Draw.app)
-              and inventory dashboards to appointment systems and e-commerce
-              flows, I&apos;ve independently handled both front-end and back-end
-              responsibilities—designing responsive interfaces, building REST
-              and WebSocket APIs, and managing cloud infrastructure. <br />{" "}
-              <br /> &nbsp;&nbsp;&nbsp;&nbsp; This journey from biotech to tech
-              reflects my passion for continuous learning, system design, and
-              building solutions that make an impact. I&apos;m excited to keep
-              evolving and contributing to meaningful projects in the
-              ever-growing world of web development.
-            </p>
+            <div className="text-lg lg:text-xl space-y-4">
+              <p className="indent-8">
+                With an M.Sc. in Plant Biotechnology, I began my journey
+                exploring the intersection of science and technology. Driven by
+                a love for analytical problem-solving, I transitioned into
+                full-stack web development—where creativity meets logic. Over
+                the past year, I&apos;ve built and deployed multiple real-world
+                applications, working extensively with TypeScript, Next.js,
+                React, Node.js, Express, PostgreSQL, MongoDB, Tailwind CSS,
+                WebSocket, and AWS.
+              </p>
+              <p className="indent-8">
+                From a real-time drawing tool (Draw.app) and inventory
+                dashboards to appointment systems and e-commerce flows,
+                I&apos;ve independently handled both front-end and back-end
+                responsibilities—designing responsive interfaces, building REST
+                and WebSocket APIs, and managing cloud infrastructure.
+              </p>
+              <p className="indent-8">
+                This journey from biotech to tech reflects my passion for
+                continuous learning, system design, and building solutions that
+                make an impact. I&apos;m excited to keep evolving and
+                contributing to meaningful projects in the ever-growing world
+                of web development.
+              </p>
+            </div>
             {/* BIOGRAPHY QUOTE  */}
             <span className=" italic">
               &quot;To lose patience is to lose the battle.&quot; - MK Gandhi

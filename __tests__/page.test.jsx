@@ -41,7 +41,7 @@ describe("Homepage", () => {
   // Check for navigation links
   expect(screen.getByText("view my work")).toBeInTheDocument();
   expect(screen.getByText("contact me")).toBeInTheDocument();
-  expect(screen.getByText("About Me")).toBeInTheDocument();
+  expect(screen.getByText("about me")).toBeInTheDocument();
 
   const heroImage = screen.getByAltText("image");
   expect(heroImage).toBeInTheDocument();

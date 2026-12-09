@@ -22,7 +22,7 @@ describe('Homepage', () => {
     cy.contains('contact me').should('have.attr', 'href', '/contact')
     
     // Test navigation to About page
-    cy.contains('About Me').should('have.attr', 'href', '/about')
+    cy.contains('about me').should('have.attr', 'href', '/about')
   })
   
   it('should navigate to portfolio page', () => {
@@ -36,7 +36,7 @@ describe('Homepage', () => {
   })
   
   it('should navigate to about page', () => {
-    cy.contains('About Me').click()
+    cy.contains('about me').click()
     cy.url().should('include', '/about')
   })
 })
