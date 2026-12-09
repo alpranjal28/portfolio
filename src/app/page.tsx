@@ -111,14 +111,17 @@ export default function Homepage() {
           >
             <span className="relative shrink-0 w-24 aspect-[16/10] rounded bg-gradient-to-br from-blue-300 to-violet-300 overflow-hidden">
               <Image
-                src={featuredProject.img.replace(
-                  "/image/upload/",
-                  "/image/upload/f_auto,q_auto,c_limit,w_300/"
-                )}
+                src={
+                  featuredProject.thumb ??
+                  featuredProject.img.replace(
+                    "/image/upload/",
+                    "/image/upload/f_auto,q_auto,c_limit,w_300/"
+                  )
+                }
                 alt=""
                 fill
                 sizes="96px"
-                className="object-contain p-1.5"
+                className="object-contain p-1"
               />
             </span>
             <span className="flex flex-col text-sm">

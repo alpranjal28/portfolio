@@ -1,6 +1,6 @@
 import { fireEvent, render, screen, within } from "@testing-library/react";
 import PortfolioPage from "../src/app/portfolio/page";
-import { featuredProject, projects } from "../src/constants";
+import { earlierProjects, featuredProject, projects } from "../src/constants";
 
 describe("PortfolioPage", () => {
   beforeEach(() => render(<PortfolioPage />));
@@ -59,6 +59,22 @@ describe("PortfolioPage", () => {
       expect(card.getByRole("heading", { name: project.title })).toBeInTheDocument();
       expect(card.getByText(project.year)).toBeInTheDocument();
       project.tags.forEach((tag) => expect(card.getByText(tag)).toBeInTheDocument());
+    });
+  });
+
+  it("lists earlier projects compactly, saying when a demo is gone", () => {
+    const rows = document.querySelectorAll('[data-test="earlier-project"]');
+    expect(rows).toHaveLength(earlierProjects.length);
+    earlierProjects.forEach((project, i) => {
+      const row = within(rows[i]);
+      expect(row.getByRole("heading", { name: project.title })).toBeInTheDocument();
+      expect(row.getByText(project.year)).toBeInTheDocument();
+      if (project.live) {
+        expect(row.getByRole("link", { name: /^Live site/ })).toHaveAttribute("href", project.live);
+      } else {
+        expect(row.getByText("no longer hosted")).toBeInTheDocument();
+        expect(row.queryByRole("link", { name: /^Live site/ })).toBeNull();
+      }
     });
   });
 

@@ -179,7 +179,10 @@ export type Project = {
    * reduced motion and before playback.
    */
   video?: { webm: string; mp4: string; poster: string; label: string };
-  live: string;
+  /** Small local still for compact previews (the home "latest work" teaser). */
+  thumb?: string;
+  /** Omit when the demo is no longer hosted; the page says so instead. */
+  live?: string;
   source?: string;
 };
 
@@ -210,14 +213,25 @@ export const featuredProject: Project = {
     label:
       "Screen recording: two people build a colourful launch-plan flow chart together in Draw.app, with live cursors, connected arrows, hatched shapes and a laser pointer.",
   },
+  thumb: "/projects/draw-app-thumb.webp",
   live: "https://draw.altherius.in/",
   source: `${CONTACT.github}/mspaint`,
 };
 
-/** The rest, newest first. */
+/** Project cards under the featured one: the strongest work first. */
 export const projects: Project[] = [
   {
-    title: "Portfolio 2",
+    title: "Food App",
+    year: "2024",
+    summary:
+      "Food ordering with Google sign-in, a cart and checkout, and images stored on Amazon S3.",
+    tags: ["Next.js", "MongoDB", "Tailwind CSS", "Amazon S3"],
+    img: "https://res.cloudinary.com/dn0nsms3w/image/upload/v1714972797/projects/food-app_fydlxj.png",
+    live: "https://food-app.altherius.in/",
+    source: `${CONTACT.github}/food-app`,
+  },
+  {
+    title: "3D Portfolio",
     year: "2024",
     summary:
       "An earlier take on this site, with a 3D globe, parallax scrolling and error monitoring.",
@@ -236,16 +250,13 @@ export const projects: Project[] = [
     live: "https://nablasol.altherius.in/",
     source: `${CONTACT.github}/nablasol`,
   },
-  {
-    title: "Food App",
-    year: "2024",
-    summary:
-      "Food ordering with Google sign-in, a cart and checkout, and images stored on Amazon S3.",
-    tags: ["Next.js", "MongoDB", "Tailwind CSS", "Amazon S3"],
-    img: "https://res.cloudinary.com/dn0nsms3w/image/upload/v1714972797/projects/food-app_fydlxj.png",
-    live: "https://food-app.altherius.in/",
-    source: `${CONTACT.github}/food-app`,
-  },
+];
+
+/**
+ * Older learning projects, listed compactly (title, year, summary, links)
+ * below the cards. `img`/`tags` are kept for reuse but not shown there.
+ */
+export const earlierProjects: Project[] = [
   {
     title: "Car Showcase",
     year: "2024",
@@ -262,7 +273,6 @@ export const projects: Project[] = [
       "A listings app in the MVC style: an Express server, MongoDB and server-rendered views.",
     tags: ["Node.js", "Express", "MongoDB", "EJS"],
     img: "https://res.cloudinary.com/dn0nsms3w/image/upload/v1714991378/projects/airlust_new_p2idmx.png",
-    live: "https://airlust.altherius.in",
     source: `${CONTACT.github}/airbnb`,
   },
   {

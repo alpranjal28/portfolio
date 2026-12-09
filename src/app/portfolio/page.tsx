@@ -1,7 +1,7 @@
 "use client";
 
-// Portfolio: a featured project card followed by a grid of the rest
-// (data in src/constants). Text sits on white cards (black ink); the pastel
+// Portfolio: a featured project card, a grid of the strongest other work,
+// then a compact list of earlier projects (data in src/constants). Text sits on white cards (black ink); the pastel
 // project gradients frame the screenshots instead of sitting under text.
 import { motion } from "framer-motion";
 import { ArrowUpRight, Github } from "lucide-react";
@@ -9,6 +9,7 @@ import Image from "next/image";
 import Link from "next/link";
 
 import {
+  earlierProjects,
   featuredProject as featured,
   projects,
   type Project,
@@ -51,28 +52,48 @@ const Tags = ({
   </ul>
 );
 
-const ProjectLinks = ({ project }: { project: Project }) => (
-  <div className="flex flex-wrap gap-3 px-0.5">
-    <Link
-      href={project.live}
-      {...external}
-      aria-label={`Live site: ${project.title} (opens in a new tab)`}
-      className="px-4 py-2 rounded-lg ring-2 ring-ink bg-ink text-paper hover:bg-ink-soft hover:ring-ink-soft transition-colors flex items-center gap-1.5 text-sm md:text-base"
+const ProjectLinks = ({
+  project,
+  compact = false,
+}: {
+  project: Project;
+  /** Smaller buttons kept on one line, for the earlier-projects rows. */
+  compact?: boolean;
+}) => {
+  const size = compact
+    ? "px-3 py-1.5 text-sm"
+    : "px-4 py-2 text-sm md:text-base";
+  return (
+    <div
+      className={`flex items-center gap-3 px-0.5 ${
+        compact ? "shrink-0" : "flex-wrap"
+      }`}
     >
-      live site <ArrowUpRight size={16} aria-hidden />
-    </Link>
-    {project.source && (
-      <Link
-        href={project.source}
-        {...external}
-        aria-label={`Source code: ${project.title} on GitHub (opens in a new tab)`}
-        className="px-4 py-2 rounded-lg ring-2 ring-ink hover:bg-ink hover:text-paper transition-colors flex items-center gap-1.5 text-sm md:text-base"
-      >
-        <Github size={16} aria-hidden /> source
-      </Link>
-    )}
-  </div>
-);
+      {project.live ? (
+        <Link
+          href={project.live}
+          {...external}
+          aria-label={`Live site: ${project.title} (opens in a new tab)`}
+          className={`${size} rounded-lg ring-2 ring-ink bg-ink text-paper hover:bg-ink-soft hover:ring-ink-soft transition-colors flex items-center gap-1.5`}
+        >
+          live site <ArrowUpRight size={16} aria-hidden />
+        </Link>
+      ) : (
+        <span className="text-sm text-muted">no longer hosted</span>
+      )}
+      {project.source && (
+        <Link
+          href={project.source}
+          {...external}
+          aria-label={`Source code: ${project.title} on GitHub (opens in a new tab)`}
+          className={`${size} rounded-lg ring-2 ring-ink hover:bg-ink hover:text-paper transition-colors flex items-center gap-1.5`}
+        >
+          <Github size={16} aria-hidden /> source
+        </Link>
+      )}
+    </div>
+  );
+};
 
 const Screenshot = ({
   project,
@@ -184,7 +205,7 @@ const PortfolioPage = () => (
           >
             more projects
           </h2>
-          <ul className="grid md:grid-cols-2 gap-6 lg:gap-8">
+          <ul className="grid md:grid-cols-2 xl:grid-cols-3 gap-6 lg:gap-8">
             {projects.map((project, i) => (
               <motion.li
                 key={project.title}
@@ -195,7 +216,7 @@ const PortfolioPage = () => (
                 <Screenshot
                   project={project}
                   gradient={GRADIENTS[(i + 1) % GRADIENTS.length]}
-                  sizes="(min-width: 768px) 45vw, 100vw"
+                  sizes="(min-width: 1280px) 30vw, (min-width: 768px) 45vw, 100vw"
                 />
                 <div className="flex items-baseline justify-between gap-4">
                   <h3 className="text-2xl font-bold">{project.title}</h3>
@@ -207,6 +228,39 @@ const PortfolioPage = () => (
                 <Tags tags={project.tags} />
                 <ProjectLinks project={project} />
               </motion.li>
+            ))}
+          </ul>
+        </section>
+
+        {/* earlier: learning projects as compact rows, no screenshots */}
+        <section
+          aria-labelledby="earlier-projects"
+          className="flex flex-col gap-4"
+        >
+          <h2
+            id="earlier-projects"
+            className="text-sm font-semibold uppercase tracking-wider text-muted"
+          >
+            earlier projects
+          </h2>
+          <ul className="flex flex-col bg-surface rounded-xl divide-y divide-ink/10">
+            {earlierProjects.map((project) => (
+              <li
+                key={project.title}
+                data-test="earlier-project"
+                className="p-4 md:px-6 flex flex-col md:flex-row md:items-center gap-3 md:gap-6"
+              >
+                <span className="text-sm font-semibold text-accent md:w-12 shrink-0">
+                  {project.year}
+                </span>
+                <div className="flex flex-col grow">
+                  <h3 className="font-bold text-lg">{project.title}</h3>
+                  <p className="text-muted-strong text-sm md:text-base">
+                    {project.summary}
+                  </p>
+                </div>
+                <ProjectLinks project={project} compact />
+              </li>
             ))}
           </ul>
         </section>

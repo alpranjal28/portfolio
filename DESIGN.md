@@ -118,6 +118,9 @@ in a gradient frame (`aspect-[16/10]`, image `object-contain`), title + year
 (`text-accent`), 1–2 sentence summary, tags, then **live site** (primary)
 and **source** (secondary) links with descriptive `aria-label`s. One
 featured project gets a wider two-column card on top with a few highlights.
+Only the strongest work gets cards (3 columns on `xl`); older learning
+projects go in the "earlier projects" list: one row each with year, title,
+summary and compact links, no screenshot.
 A project may set `video` (constants) to show a looping preview instead of the
 screenshot: muted, plays only on screen, poster under reduced motion, always
 with a pause button (`components/projectVideo.tsx`). The poster image always
