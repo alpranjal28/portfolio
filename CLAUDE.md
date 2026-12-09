@@ -37,7 +37,7 @@ Tailwind CSS 3, framer-motion, zustand.
   `not-found.tsx`. Pages are client components (framer-motion).
 - `src/components/` — navbar (desktop + `navbarMobile`), `cursor`,
   `transitionProvider`, `copyEmail`, `icons.tsx` (brand/tech SVGs),
-  illustration SVGs.
+  `profileCard`, `projectVideo`, `themeToggle`.
 - `src/store/` — zustand stores (`cursorStore`, `navStore`).
 - `src/constants/` — `skills` (About page groups + cursor icons; titles are
   cursor keys) and `experiences` (About page timeline, newest first).

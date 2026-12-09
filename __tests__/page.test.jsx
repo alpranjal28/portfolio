@@ -46,6 +46,6 @@ describe("Homepage", () => {
   it("describes the portrait", () => {
     expect(
       screen.getByAltText("Illustrated portrait of Pranjal")
-    ).toHaveAttribute("src", "/hero.png");
+    ).toHaveAttribute("src", "/hero.webp");
   });
 });

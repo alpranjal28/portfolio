@@ -185,11 +185,10 @@ detects it.
 
 - UI icons: `lucide-react`. Brand/tech icons: `components/icons.tsx`
   (accept a `color` prop where needed — `white` on black backgrounds).
-- Illustrations are hand-drawn style black-line SVG components (`brain`,
-  `coffee`, `coffeeCode`). New illustrations should match: black strokes,
-  muted fills.
 - `next/image` with `unoptimized` (static export). Remote images only from
-  domains in `next.config.mjs`.
+  domains in `next.config.mjs`. Nothing is compressed at build time, so
+  convert local images yourself: WebP (keeps transparency), e.g. the
+  portrait `public/hero.webp` (quality 82).
 
 ## 8. Voice
 

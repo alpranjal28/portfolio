@@ -21,7 +21,7 @@ export default function Homepage() {
         {/* IMAGE CONTAINER */}
         <div className="lg:w-1/2 flex items-center justify-center pt-4 lg:pt-0">
           <Image
-            src="/hero.png"
+            src="/hero.webp"
             alt="Illustrated portrait of Pranjal"
             width={616}
             height={768}

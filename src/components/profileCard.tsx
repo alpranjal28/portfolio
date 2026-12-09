@@ -26,7 +26,7 @@ export const ProfileCard = ({
       <div className="flex items-center gap-4">
         <div className="relative w-16 h-16 shrink-0 rounded-full overflow-hidden ring-2 ring-ink bg-blue-100">
           <Image
-            src="/hero.png"
+            src="/hero.webp"
             alt=""
             fill
             sizes="64px"

@@ -9,20 +9,6 @@ jest.mock("next/image", () => ({
   ),
 }));
 
-// Mock the components
-jest.mock("@/components/brain", () => ({
-  __esModule: true,
-  default: () => <div>Brain Component</div>,
-}));
-
-jest.mock("@/components/coffee", () => ({
-  Coffee: () => <div>Coffee Component</div>,
-}));
-
-jest.mock("@/components/coffeeCode", () => ({
-  CoffeeCode: () => <div>CoffeeCode Component</div>,
-}));
-
 // Mock framer-motion
 jest.mock("framer-motion", () => ({
   motion: {
