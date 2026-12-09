@@ -39,12 +39,19 @@ const Navbar = () => {
 
       {/* SOCIAL */}
       <div className="hidden md:flex justify-end gap-4 w-1/3 items-center container">
-        <Link href={CONTACT.github} target="_blank">
+        <Link
+          href={CONTACT.github}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="GitHub"
+        >
           <Github color="white" />
         </Link>
         <Link
           href={CONTACT.linkedin}
           target="_blank"
+          rel="noopener noreferrer"
+          aria-label="LinkedIn"
         >
           <Linkedin color="white" />
         </Link>

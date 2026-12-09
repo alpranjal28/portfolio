@@ -16,7 +16,7 @@ const projects: PortfolioItem[] = [
   {
     color: "from-blue-300 to-violet-300",
     title: "Draw.app",
-    desc: "This project is an Excallidraw clone built with a Turbo monorepo. It features a Next.js frontend, Express and WebSocket backends, and a PostgreSQL database managed via Prisma ORM. Real-time drawing sync is achieved using WebSockets, with scalable, modular code structure.",
+    desc: "This project is an Excalidraw clone built with a Turbo monorepo. It features a Next.js frontend, Express and WebSocket backends, and a PostgreSQL database managed via Prisma ORM. Real-time drawing sync is achieved using WebSockets, with scalable, modular code structure.",
     img: "https://res.cloudinary.com/dn0nsms3w/image/upload/v1796666253/intro-v2_ep5n3k.png",
     link: "https://draw.altherius.in/",
   },
@@ -64,6 +64,12 @@ const projects: PortfolioItem[] = [
   },
 ];
 
+// Images are served `unoptimized` (static export), so let Cloudinary resize
+// and pick the best format (AVIF/WebP) instead of shipping the original PNG.
+// 1200px covers the largest card (600px) on 2x screens.
+const optimizedImage = (url: string) =>
+  url.replace("/image/upload/", "/image/upload/f_auto,q_auto,c_limit,w_1200/");
+
 const PortfolioPage = () => {
   const ref = useRef(null);
 
@@ -102,11 +108,8 @@ const PortfolioPage = () => {
                   <div className="">
                     <div className="relative w-80 h-56 md:w-96 md:h-64 lg:w-[500px] lg:h-[350px] xl:w-[600px] xl:h-[420px]">
                       <Image
-                        src={item.img}
-                        alt={item.title}
-                        loading="eager"
-                        placeholder="blur"
-                        blurDataURL={item.img}
+                        src={optimizedImage(item.img)}
+                        alt={`Screenshot of ${item.title}`}
                         fill
                         className="object-contain"
                       />

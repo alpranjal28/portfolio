@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
+import { baseOpenGraph } from "./sharedMetadata";
+import { SITE_URL } from "@/constants";
 import TransitionProvider from "@/components/transitionProvider";
 import { GoogleAnalytics } from "@next/third-parties/google";
 import { Bounce, ToastContainer } from "react-toastify";
@@ -13,9 +15,29 @@ const inter = Inter({
 });
 // const googleAnalyticsId = process.env.GOOGLE_ANALYTICS_ID as string;
 
+const description =
+  "Pranjal Lakra — full-stack web developer building scalable, user-focused apps with TypeScript, Next.js, Node.js, PostgreSQL, WebSockets and AWS.";
+
 export const metadata: Metadata = {
-  title: "Portfolio | Pranjal",
-  description: "Thanks to Lama.Dev",
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: "Pranjal Lakra | Full-stack Developer",
+    template: "%s | Pranjal Lakra",
+  },
+  description,
+  authors: [{ name: "Pranjal Lakra" }],
+  openGraph: {
+    ...baseOpenGraph,
+    url: "/",
+    title: "Pranjal Lakra | Full-stack Developer",
+    description,
+  },
+  twitter: {
+    card: "summary_large_image",
+    images: ["/og.png"],
+    title: "Pranjal Lakra | Full-stack Developer",
+    description,
+  },
 };
 
 export default function RootLayout({

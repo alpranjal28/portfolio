@@ -43,7 +43,7 @@ export default function Homepage() {
             building scalable, user-focused web applications. With experience
             across the modern web stack—including TypeScript, Next.js, Node.js,
             Express, PostgreSQL, MongoDB, WebSockets, Tailwind CSS, and Cloud
-            solutions like AWS and Utho—I specialize in turning complex ideas
+            solutions like AWS and Oracle—I specialize in turning complex ideas
             into performant, real-world solutions. My projects range from
             real-time collaboration tools to healthcare systems and e-commerce
             apps, reflecting my commitment to clean architecture, responsive UI,

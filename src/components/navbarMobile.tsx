@@ -69,6 +69,9 @@ export const NavbarMobile = () => {
       <button
         className="w-10 h-8 flex flex-col justify-between z-50 relative mr-4"
         onClick={toggle}
+        aria-label={isOpen ? "Close menu" : "Open menu"}
+        aria-expanded={isOpen}
+        aria-controls="mobile-menu"
       >
         <motion.div
           variants={topVariants}
@@ -90,6 +93,7 @@ export const NavbarMobile = () => {
       {/* MENU LIST */}
       {isOpen && (
         <motion.div
+          id="mobile-menu"
           variants={listVariants}
           initial="closed"
           animate="opened"
@@ -109,12 +113,19 @@ export const NavbarMobile = () => {
             variants={listItemVariants}
             className=" flex flex-row space-x-4 items-center"
           >
-            <Link href={CONTACT.github} target="_blank">
+            <Link
+              href={CONTACT.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="GitHub"
+            >
               <Github />
             </Link>
             <Link
               href={CONTACT.linkedin}
               target="_blank"
+              rel="noopener noreferrer"
+              aria-label="LinkedIn"
             >
               <Linkedin />
             </Link>

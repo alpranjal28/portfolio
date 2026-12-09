@@ -73,3 +73,5 @@ export const CONTACT = {
   github: "https://github.com/alpranjal28",
   linkedin: "https://www.linkedin.com/in/pranjal-altherius-lakra/",
 };
+
+export const SITE_URL = "https://www.altherius.in";

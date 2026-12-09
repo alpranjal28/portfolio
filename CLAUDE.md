@@ -23,6 +23,11 @@ Tailwind CSS 3, framer-motion, zustand.
 - Black primary, pastel gradients, red-400 accents; no dark-theme sections.
 - Clickable things are `<Link>`/`<button>` so the custom cursor picks them up;
   use `about="copy"` / `about="<tech>"` for cursor icons.
+- Icon-only links/buttons need an `aria-label`; external links get
+  `target="_blank" rel="noopener noreferrer"`.
+- Motion respects the OS "reduce motion" setting via `MotionConfig` in
+  `TransitionProvider`. When a component checks `useReducedMotion`, change
+  only `transition`, never `initial`, or hydration breaks.
 
 ## Architecture
 
@@ -34,16 +39,27 @@ Tailwind CSS 3, framer-motion, zustand.
 - `src/store/` — zustand stores (`cursorStore`, `navStore`).
 - `src/constants/` — `skills` list (drives About page and cursor icons).
 - Portfolio projects are defined inline in `src/app/portfolio/page.tsx`.
+- SEO: site-wide metadata in `src/app/layout.tsx`; each route has a tiny
+  `layout.tsx` exporting its title/description (pages are client components
+  and can't export metadata). Spread `baseOpenGraph` from
+  `src/app/sharedMetadata.ts` — nested `openGraph` replaces the parent's.
+  Link-preview image: `src/app/og.png/route.tsx`; also `robots.ts`,
+  `sitemap.ts` (add new routes there). Live URL: `SITE_URL` in constants.
 
 ## Gotchas
 
-- **Static export:** no API routes, no server actions, no runtime server
-  code. Anything random/time-based must run on the client (`useEffect`),
+- **Static export:** no server actions or runtime server code. Route
+  handlers only as build-time `GET` with `dynamic = "force-static"`
+  (like `og.png`). Anything random/time-based must run on the client (`useEffect`),
   otherwise it is frozen at build time.
 - Contact form uses EmailJS from the browser; keys come from
   `NEXT_PUBLIC_SERVICE_EMAIL_ID`, `NEXT_PUBLIC_TEMPLATE_ID`,
   `NEXT_PUBLIC_PUBLIC_KEY` in `.env.local` (never commit it).
 - Images are `unoptimized`; remote hosts must be allowed in
   `next.config.mjs`.
+- Cloudinary images: request a resized/auto-format version via the URL
+  (`/upload/f_auto,q_auto,c_limit,w_1200/`) — see `optimizedImage` in the
+  portfolio page — rather than the original upload.
+- Some files use CRLF line endings; preserve them when editing.
 - Toasts: one `ToastContainer` lives in `layout.tsx`; just call `toast()`.
 - Tests rely on `data-test` attributes — keep them when editing markup.
