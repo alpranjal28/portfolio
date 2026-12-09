@@ -4,7 +4,6 @@ import AboutPage from "../src/app/about/page";
 // mock next/image
 jest.mock("next/image", () => ({
   __esModule: true,
-  // eslint-disable-next-line no-unused-vars
   default: ({ fill, ...props }) => (
     <img {...props} priority={props.priority ? "true" : undefined} />
   ),

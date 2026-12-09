@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
 
 const MESSAGES = [
   {
@@ -18,14 +18,15 @@ const MESSAGES = [
   },
 ];
 
-export default function NotFound() {
-  // Picked on the client: the site is statically exported, so a server-side
-  // pick would be frozen at build time.
-  const [index, setIndex] = useState<number | null>(null);
+// Picked on the client: the site is statically exported, so a server-side
+// pick would be frozen at build time. Cached so every render agrees.
+let pickedIndex: number | undefined;
+const pickIndex = () =>
+  (pickedIndex ??= Math.floor(Math.random() * MESSAGES.length));
+const noSubscription = () => () => {};
 
-  useEffect(() => {
-    setIndex(Math.floor(Math.random() * MESSAGES.length));
-  }, []);
+export default function NotFound() {
+  const index = useSyncExternalStore(noSubscription, pickIndex, () => null);
 
   const message = index === null ? null : MESSAGES[index];
 

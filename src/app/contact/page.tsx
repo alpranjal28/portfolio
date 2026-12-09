@@ -7,7 +7,7 @@ import { ProfileCard } from "@/components/profileCard";
 import emailjs from "@emailjs/browser";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 
 type Status = "idle" | "sending" | "success" | "error";
 
@@ -23,21 +23,25 @@ const TOPICS = [
 const inputClass =
   "w-full rounded-lg bg-white/60 ring-2 ring-black/10 focus:ring-black outline-none p-3 transition-shadow placeholder:text-gray-500";
 
+const indiaTime = new Intl.DateTimeFormat("en-GB", {
+  hour: "numeric",
+  minute: "2-digit",
+  hour12: true,
+  timeZone: "Asia/Kolkata",
+});
+
+const subscribeToClock = (onChange: () => void) => {
+  const timer = setInterval(onChange, 30_000);
+  return () => clearInterval(timer);
+};
+
 /** Current time in India, rendered only in the browser (static export). */
 const LocalTime = () => {
-  const [time, setTime] = useState<string | null>(null);
-  useEffect(() => {
-    const format = () =>
-      new Intl.DateTimeFormat("en-GB", {
-        hour: "numeric",
-        minute: "2-digit",
-        hour12: true,
-        timeZone: "Asia/Kolkata",
-      }).format(new Date());
-    setTime(format());
-    const timer = setInterval(() => setTime(format()), 30_000);
-    return () => clearInterval(timer);
-  }, []);
+  const time = useSyncExternalStore(
+    subscribeToClock,
+    () => indiaTime.format(new Date()),
+    () => null,
+  );
   if (!time) return null;
   return (
     <span>

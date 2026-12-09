@@ -1,13 +1,13 @@
 # CLAUDE.md
 
-Personal portfolio site — Next.js 15 (App Router), React 19, TypeScript,
+Personal portfolio site — Next.js 16 (App Router), React 19, TypeScript,
 Tailwind CSS 3, framer-motion, zustand.
 
 ## Commands
 
 - `npm run dev` — dev server (Turbopack) at http://localhost:3000
 - `npm run build` — static export to `out/` (`output: "export"`)
-- `npm run lint` — ESLint (next config)
+- `npm run lint` — ESLint 9 flat config (`eslint.config.mjs`, next core-web-vitals)
 - `npm test` — Jest + Testing Library (`__tests__/`)
 - `npm run test:e2e` — Cypress against the dev server (`cypress/e2e/`)
 - Type check: `npx tsc --noEmit`
