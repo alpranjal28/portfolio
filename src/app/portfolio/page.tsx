@@ -16,8 +16,8 @@ const projects: PortfolioItem[] = [
   {
     color: "from-blue-300 to-violet-300",
     title: "Draw.app",
-    desc: "This project is a collaborative MS Paint clone built with a Turbo monorepo. It features a Next.js frontend, Express and WebSocket backends, and a PostgreSQL database managed via Prisma ORM. Real-time drawing sync is achieved using WebSockets, with scalable, modular code structure.",
-    img: "https://res.cloudinary.com/dn0nsms3w/image/upload/v1751719298/projects/Screenshot_2025-07-05_181119_s60woh.png",
+    desc: "This project is an Excallidraw clone built with a Turbo monorepo. It features a Next.js frontend, Express and WebSocket backends, and a PostgreSQL database managed via Prisma ORM. Real-time drawing sync is achieved using WebSockets, with scalable, modular code structure.",
+    img: "https://res.cloudinary.com/dn0nsms3w/image/upload/v1796666253/intro-v2_ep5n3k.png",
     link: "https://draw.altherius.in/",
   },
   {
