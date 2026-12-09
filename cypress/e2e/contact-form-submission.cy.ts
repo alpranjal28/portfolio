@@ -23,7 +23,7 @@ describe('Contact Form Submission', () => {
     cy.wait('@emailSubmission')
     
     // Check for success message
-    cy.contains('Message sent successfully').should('be.visible')
+    cy.contains('Thanks!').should('be.visible')
   })
 
   it('should handle submission error', () => {

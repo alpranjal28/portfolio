@@ -62,8 +62,9 @@ describe('ContactPage', () => {
       { publicKey: 'test-public-key' }
     );
 
-    expect(await screen.findByText(/Message sent successfully/i)).toBeInTheDocument();
-    expect(screen.getByLabelText(/message/i)).toHaveValue('');
+    // The form is replaced by a thank-you card
+    expect(await screen.findByText("Thanks!")).toBeInTheDocument();
+    expect(screen.queryByLabelText(/message/i)).not.toBeInTheDocument();
   });
 
   it('disables the button while sending to prevent double submits', async () => {
@@ -79,7 +80,7 @@ describe('ContactPage', () => {
     expect(emailjs.sendForm).toHaveBeenCalledTimes(1);
 
     resolve({ text: 'Success' });
-    expect(await screen.findByText(/Message sent successfully/i)).toBeInTheDocument();
+    expect(await screen.findByText("Thanks!")).toBeInTheDocument();
   });
 
   it('shows an error when sending fails', async () => {
@@ -96,7 +97,7 @@ describe('ContactPage', () => {
     fireEvent.change(container.querySelector('input[name="website"]'), { target: { value: 'spam' } });
     fillAndSubmit();
 
-    expect(await screen.findByText(/Message sent successfully/i)).toBeInTheDocument();
+    expect(await screen.findByText("Thanks!")).toBeInTheDocument();
     expect(emailjs.sendForm).not.toHaveBeenCalled();
   });
 
@@ -118,5 +119,44 @@ describe('ContactPage', () => {
     fireEvent.click(screen.getByRole('button', { name: /alpranjal28@gmail\.com/i }));
 
     await waitFor(() => expect(toast).toHaveBeenCalledWith(expect.stringMatching(/couldn't copy/i)));
+  });
+
+  it('sends the chosen topic, defaulting to General', async () => {
+    emailjs.sendForm.mockResolvedValue({ text: 'Success' });
+    render(<ContactPage />);
+
+    const form = screen.getByLabelText(/message/i).closest('form');
+    expect(form.elements.namedItem('topic')).toHaveValue('General');
+
+    const chip = screen.getByRole('button', { name: /job opportunity/i });
+    fireEvent.click(chip);
+    expect(chip).toHaveAttribute('aria-pressed', 'true');
+    expect(form.elements.namedItem('topic')).toHaveValue('Job opportunity');
+
+    // Clicking again clears it
+    fireEvent.click(chip);
+    expect(chip).toHaveAttribute('aria-pressed', 'false');
+    expect(form.elements.namedItem('topic')).toHaveValue('General');
+  });
+
+  it('thanks the sender by name and can start over', async () => {
+    emailjs.sendForm.mockResolvedValueOnce({ text: 'Success' });
+    render(<ContactPage />);
+
+    fireEvent.change(screen.getByLabelText(/name/i), { target: { value: 'Alex' } });
+    fireEvent.click(screen.getByRole('button', { name: /freelance project/i }));
+    fillAndSubmit();
+
+    expect(await screen.findByText('Thanks, Alex!')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /see my work/i })).toHaveAttribute('href', '/portfolio');
+
+    fireEvent.click(screen.getByRole('button', { name: /send another/i }));
+    expect(await screen.findByLabelText(/message/i)).toHaveValue('');
+    expect(screen.getByRole('button', { name: /freelance project/i })).toHaveAttribute('aria-pressed', 'false');
+  });
+
+  it('shows my local time in India', async () => {
+    render(<ContactPage />);
+    expect(await screen.findByText(/for me in/i)).toHaveTextContent(/It's \d{1,2}:\d{2} (am|pm) for me in India/i);
   });
 });

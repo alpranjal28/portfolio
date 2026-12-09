@@ -1,40 +1,70 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
-import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+// Contact page: profile card and reply expectations on the left; the form
+// (with optional topic chips) on the right, replaced by a thank-you card once
+// sent.
+import { ProfileCard } from "@/components/profileCard";
 import emailjs from "@emailjs/browser";
-import { Checked, Email, Github, Linkedin } from "@/components/icons";
-import { useCopyEmail } from "@/components/copyEmail";
-import { CONTACT } from "@/constants";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import Link from "next/link";
+import { useEffect, useState } from "react";
 
 type Status = "idle" | "sending" | "success" | "error";
 
 const HEADING = "Say hello!!";
 
+const TOPICS = [
+  "Job opportunity",
+  "Freelance project",
+  "QA / testing help",
+  "Just saying hi",
+];
+
 const inputClass =
   "w-full rounded-lg bg-white/60 ring-2 ring-black/10 focus:ring-black outline-none p-3 transition-shadow placeholder:text-gray-500";
 
+/** Current time in India, rendered only in the browser (static export). */
+const LocalTime = () => {
+  const [time, setTime] = useState<string | null>(null);
+  useEffect(() => {
+    const format = () =>
+      new Intl.DateTimeFormat("en-GB", {
+        hour: "numeric",
+        minute: "2-digit",
+        hour12: true,
+        timeZone: "Asia/Kolkata",
+      }).format(new Date());
+    setTime(format());
+    const timer = setInterval(() => setTime(format()), 30_000);
+    return () => clearInterval(timer);
+  }, []);
+  if (!time) return null;
+  return (
+    <span>
+      {" "}
+      · It&apos;s <span className="font-semibold">{time}</span> for me in
+      India
+    </span>
+  );
+};
+
 const ContactPage = () => {
   const [status, setStatus] = useState<Status>("idle");
-  const { copied, copy } = useCopyEmail();
+  const [topic, setTopic] = useState<string | null>(null);
+  const [senderName, setSenderName] = useState("");
   const reduceMotion = useReducedMotion();
-  const resetTimer = useRef<ReturnType<typeof setTimeout> | undefined>(
-    undefined
-  );
-
-  useEffect(() => () => clearTimeout(resetTimer.current), []);
 
   const sendEmail = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (status === "sending") return;
 
     const form = e.currentTarget;
-    clearTimeout(resetTimer.current);
+    const data = new FormData(form);
+    const name = String(data.get("user_name") ?? "").trim();
 
     // Honeypot: real visitors never see or fill this field.
-    if (new FormData(form).get("website")) {
-      form.reset();
+    if (data.get("website")) {
+      setSenderName(name);
       setStatus("success");
       return;
     }
@@ -51,12 +81,17 @@ const ContactPage = () => {
     setStatus("sending");
     try {
       await emailjs.sendForm(serviceId, templateId, form, { publicKey });
-      form.reset();
+      setSenderName(name);
       setStatus("success");
-      resetTimer.current = setTimeout(() => setStatus("idle"), 5000);
     } catch {
       setStatus("error");
     }
+  };
+
+  const startOver = () => {
+    setTopic(null);
+    setSenderName("");
+    setStatus("idle");
   };
 
   return (
@@ -67,7 +102,7 @@ const ContactPage = () => {
       transition={{ duration: 0.5 }}
     >
       <div className="h-full overflow-y-auto scrollbar-hide flex flex-col lg:flex-row gap-12 lg:gap-16 py-8 lg:py-0 px-4 sm:px-8 md:px-12 lg:px-20 xl:px-48">
-        {/* TEXT CONTAINER */}
+        {/* LEFT: who I am and what to expect */}
         <section className="lg:w-1/2 flex flex-col justify-center gap-6">
           <h1
             className="text-6xl md:text-8xl font-bold tracking-wider"
@@ -91,131 +126,168 @@ const ContactPage = () => {
           </h1>
           <p className="text-lg lg:text-xl max-w-xl">
             Got a project, a role, or just want to talk code? Drop me a
-            message and I&apos;ll get back to you soon.
+            message.
           </p>
-
-          {/* DIRECT LINKS */}
-          <div className="flex flex-wrap items-center gap-4">
-            <button
-              type="button"
-              about="copy"
-              onClick={copy}
-              className="flex items-center gap-2 rounded-lg ring-2 ring-black p-1 pr-4 hover:bg-black hover:text-white transition-colors"
-              data-test="contact-email-copy-button"
-            >
-              {copied ? <Checked /> : <Email color="white" />}
-              <span className="text-sm md:text-base">{CONTACT.email}</span>
-            </button>
-            <Link
-              href={CONTACT.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="LinkedIn"
-            >
-              <Linkedin color="white" />
-            </Link>
-            <Link
-              href={CONTACT.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="GitHub"
-            >
-              <Github color="white" />
-            </Link>
-          </div>
+          <ProfileCard showEmail showSayHello={false} className="max-w-md" />
+          <p className="flex items-center gap-2 text-gray-700">
+            <span className="w-2 h-2 shrink-0 rounded-full bg-red-400" />
+            <span>
+              I usually reply within a day or two
+              <LocalTime />
+            </span>
+          </p>
         </section>
 
-        {/* FORM CONTAINER */}
+        {/* RIGHT: form, or the thank-you card once sent */}
         <section className="lg:w-1/2 flex items-center justify-center pb-8 lg:pb-0">
-          <form
-            onSubmit={sendEmail}
-            className="w-full max-w-lg flex flex-col gap-4 bg-white rounded-xl p-6 md:p-8"
-            data-test="contact-form"
-          >
-            <h2 className="font-bold text-2xl lg:text-3xl uppercase">
-              Get in touch
-            </h2>
+          <AnimatePresence mode="wait">
+            {status === "success" ? (
+              <motion.div
+                key="thanks"
+                initial={{ opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -16 }}
+                role="status"
+                className="w-full max-w-lg flex flex-col gap-5 bg-white rounded-xl p-6 md:p-8"
+                data-test="contact-success"
+              >
+                <h2 className="font-bold text-2xl lg:text-3xl uppercase">
+                  {senderName ? `Thanks, ${senderName}!` : "Thanks!"}
+                </h2>
+                <p className="text-lg">
+                  Your message is on its way. I&apos;ll get back to you soon.
+                </p>
+                <div className="flex flex-wrap gap-4">
+                  <Link
+                    href="/portfolio"
+                    className="px-4 py-2 rounded-lg ring-2 ring-black bg-black text-white hover:bg-gray-700 hover:ring-gray-700 transition-colors"
+                  >
+                    see my work meanwhile
+                  </Link>
+                  <button
+                    type="button"
+                    onClick={startOver}
+                    className="px-4 py-2 rounded-lg ring-2 ring-black hover:bg-black hover:text-white transition-colors"
+                  >
+                    send another
+                  </button>
+                </div>
+              </motion.div>
+            ) : (
+              <motion.form
+                key="form"
+                initial={{ opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -16 }}
+                onSubmit={sendEmail}
+                className="w-full max-w-lg flex flex-col gap-4 bg-white rounded-xl p-6 md:p-8"
+                data-test="contact-form"
+              >
+                <h2 className="font-bold text-2xl lg:text-3xl uppercase">
+                  Get in touch
+                </h2>
 
-            <label className="flex flex-col gap-2">
-              <span className="text-sm font-semibold">
-                Name <span className="font-normal text-gray-600">(optional)</span>
-              </span>
-              <input
-                type="text"
-                name="user_name"
-                autoComplete="name"
-                placeholder="Your name"
-                className={inputClass}
-                data-test="contact-name-input"
-              />
-            </label>
+                {/* TOPIC CHIPS */}
+                <fieldset className="flex flex-col gap-2">
+                  <legend className="text-sm font-semibold mb-2">
+                    What&apos;s it about?{" "}
+                    <span className="font-normal text-gray-600">(optional)</span>
+                  </legend>
+                  <div className="flex flex-wrap gap-2">
+                    {TOPICS.map((t) => {
+                      const selected = topic === t;
+                      return (
+                        <button
+                          key={t}
+                          type="button"
+                          aria-pressed={selected}
+                          onClick={() => setTopic(selected ? null : t)}
+                          className={`rounded px-3 py-1.5 text-sm ring-2 ring-black transition-colors flex items-center gap-1.5 ${
+                            selected
+                              ? "bg-black text-white"
+                              : "hover:bg-black hover:text-white"
+                          }`}
+                        >
+                          <span className="w-2 h-2 rounded-full bg-red-400" />
+                          {t}
+                        </button>
+                      );
+                    })}
+                  </div>
+                  {/* Sent to EmailJS as {{topic}} */}
+                  <input type="hidden" name="topic" value={topic ?? "General"} />
+                </fieldset>
 
-            <label className="flex flex-col gap-2">
-              <span className="text-sm font-semibold">Email</span>
-              <input
-                type="email"
-                name="user_email"
-                autoComplete="email"
-                placeholder="Your email"
-                className={inputClass}
-                required
-                data-test="contact-email-input"
-              />
-            </label>
+                <label className="flex flex-col gap-2">
+                  <span className="text-sm font-semibold">
+                    Name{" "}
+                    <span className="font-normal text-gray-600">(optional)</span>
+                  </span>
+                  <input
+                    type="text"
+                    name="user_name"
+                    autoComplete="name"
+                    placeholder="Your name"
+                    className={inputClass}
+                    data-test="contact-name-input"
+                  />
+                </label>
 
-            <label className="flex flex-col gap-2">
-              <span className="text-sm font-semibold">Message</span>
-              <textarea
-                name="user_message"
-                rows={4}
-                placeholder="Your message"
-                className={`${inputClass} resize-none`}
-                required
-                data-test="contact-message-input"
-              />
-            </label>
+                <label className="flex flex-col gap-2">
+                  <span className="text-sm font-semibold">Email</span>
+                  <input
+                    type="email"
+                    name="user_email"
+                    autoComplete="email"
+                    placeholder="Your email"
+                    className={inputClass}
+                    required
+                    data-test="contact-email-input"
+                  />
+                </label>
 
-            {/* Honeypot for bots — hidden from people and screen readers */}
-            <input
-              type="text"
-              name="website"
-              tabIndex={-1}
-              autoComplete="off"
-              aria-hidden
-              className="absolute -left-[9999px] h-0 w-0 opacity-0"
-            />
+                <label className="flex flex-col gap-2">
+                  <span className="text-sm font-semibold">Message</span>
+                  <textarea
+                    name="user_message"
+                    rows={4}
+                    placeholder="Your message"
+                    className={`${inputClass} resize-none`}
+                    required
+                    data-test="contact-message-input"
+                  />
+                </label>
 
-            <div aria-live="polite" className="text-sm font-semibold empty:-mb-4">
-              {status === "success" && (
-                <motion.p
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  className="text-green-700"
+                {/* Honeypot for bots — hidden from people and screen readers */}
+                <input
+                  type="text"
+                  name="website"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  aria-hidden
+                  className="absolute -left-[9999px] h-0 w-0 opacity-0"
+                />
+
+                <div aria-live="polite" className="text-sm font-semibold empty:-mb-4">
+                  {status === "error" && (
+                    <p className="text-red-600">
+                      Something went wrong. Please try again or email me
+                      directly.
+                    </p>
+                  )}
+                </div>
+
+                <motion.button
+                  type="submit"
+                  whileTap={{ scale: 0.98 }}
+                  disabled={status === "sending"}
+                  className="px-4 py-3 rounded-lg ring-2 ring-black bg-black text-white hover:bg-gray-700 hover:ring-gray-700 transition-colors disabled:opacity-60 disabled:cursor-wait"
                 >
-                  Message sent successfully! Talk soon.
-                </motion.p>
-              )}
-              {status === "error" && (
-                <motion.p
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  className="text-red-600"
-                >
-                  Something went wrong. Please try again or email me
-                  directly.
-                </motion.p>
-              )}
-            </div>
-
-            <motion.button
-              type="submit"
-              whileTap={{ scale: 0.98 }}
-              disabled={status === "sending"}
-              className="px-4 py-3 rounded-lg ring-2 ring-black bg-black text-white hover:bg-gray-700 hover:ring-gray-700 transition-colors disabled:opacity-60 disabled:cursor-wait"
-            >
-              {status === "sending" ? "sending…" : "send message"}
-            </motion.button>
-          </form>
+                  {status === "sending" ? "sending…" : "send message"}
+                </motion.button>
+              </motion.form>
+            )}
+          </AnimatePresence>
         </section>
       </div>
     </motion.div>

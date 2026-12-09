@@ -82,6 +82,8 @@ items being highlighted (e.g. "Core stack"), so emphasis stays meaningful:
 </button>
 ```
 Highlighted: `rounded-lg px-5 py-3 font-semibold bg-black text-white hover:bg-gray-700`.
+As a toggle (e.g. contact topics): same outlined chip, `aria-pressed`, solid
+black when selected.
 
 **Group label** (small index heading above a set of chips):
 `text-sm font-semibold uppercase tracking-wider text-gray-600`.
@@ -166,5 +168,6 @@ for coffee and never came back." Avoid corporate phrasing.
 | Sticky sidebar: profile card + section progress | `src/app/about/page.tsx` |
 | Gradient cards, snap scroll, round CTA | `src/app/portfolio/page.tsx` |
 | Centered message page | `src/app/not-found.tsx` |
-| Form, labelled inputs, contact links | `src/app/contact/page.tsx` |
+| Form, topic chips, thank-you state | `src/app/contact/page.tsx` |
+| Profile card (About sidebar, contact page) | `src/components/profileCard.tsx` |
 | Shell, curtains, background | `src/components/transitionProvider.tsx` |

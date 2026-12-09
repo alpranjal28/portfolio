@@ -8,12 +8,8 @@ import {
   AboutExperience,
   AboutSkills,
 } from "@/components/about/sections";
-import { useCopyEmail } from "@/components/copyEmail";
-import { Checked, Email, Github, Linkedin } from "@/components/icons";
-import { CONTACT } from "@/constants";
+import { ProfileCard } from "@/components/profileCard";
 import { motion } from "framer-motion";
-import Image from "next/image";
-import Link from "next/link";
 import { useRef } from "react";
 import { useActiveSection } from "@/components/about/useActiveSection";
 
@@ -25,65 +21,6 @@ const SECTIONS = [
 ];
 
 const ids = SECTIONS.map((s) => s.id);
-
-const ProfileCard = () => {
-  const { copied, copy } = useCopyEmail();
-  return (
-    <div className="bg-white rounded-xl p-6 flex flex-col gap-5">
-      <div className="flex items-center gap-4">
-        <div className="relative w-16 h-16 shrink-0 rounded-full overflow-hidden ring-2 ring-black bg-blue-100">
-          <Image
-            src="/hero.png"
-            alt=""
-            fill
-            sizes="64px"
-            className="object-cover object-top"
-          />
-        </div>
-        <div>
-          <p className="font-bold text-xl">Pranjal Lakra</p>
-          <p className="text-sm text-gray-600">Based in India · Remote</p>
-        </div>
-      </div>
-      <div>
-        <p className="font-semibold">QA Lead &amp; Frontend Developer</p>
-        <p className="text-sm text-gray-600">at Zendr</p>
-      </div>
-      <div className="flex items-center gap-3">
-        <button
-          type="button"
-          about="copy"
-          aria-label="Copy email"
-          onClick={copy}
-        >
-          {copied ? <Checked /> : <Email color="white" />}
-        </button>
-        <Link
-          href={CONTACT.linkedin}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="LinkedIn"
-        >
-          <Linkedin color="white" />
-        </Link>
-        <Link
-          href={CONTACT.github}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="GitHub"
-        >
-          <Github color="white" />
-        </Link>
-        <Link
-          href="/contact"
-          className="ml-auto px-4 py-2 rounded-lg ring-2 ring-black bg-black text-white text-sm hover:bg-gray-700 hover:ring-gray-700 transition-colors"
-        >
-          say hello
-        </Link>
-      </div>
-    </div>
-  );
-};
 
 /** Section list styled like the experience timeline: a line with dots. */
 const SectionProgress = ({ active }: { active: string }) => {
