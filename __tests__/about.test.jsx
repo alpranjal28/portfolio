@@ -45,7 +45,7 @@ describe("AboutPage", () => {
 
     // Check for biography content
     expect(
-      screen.getByText(/With an M.Sc. in Plant Biotechnology/i)
+      screen.getByText(/QA Lead and frontend developer at Zendr/i)
     ).toBeInTheDocument();
 
     // Check for quote
@@ -54,9 +54,9 @@ describe("AboutPage", () => {
     ).toBeInTheDocument();
 
     // Check for experience items
-    expect(screen.getByText("Building projects")).toBeInTheDocument();
-    expect(screen.getByText("Web Developer")).toBeInTheDocument();
-    expect(screen.getByText("Delta 2.0 by Apna College")).toBeInTheDocument();
+    expect(screen.getByText("QA Lead & Frontend Developer")).toBeInTheDocument();
+    expect(screen.getByText("Full-stack Developer")).toBeInTheDocument();
+    expect(screen.getByText("M.Sc. Plant Biotechnology")).toBeInTheDocument();
 
     // Check for CoffeeCode component
     expect(screen.getByText("CoffeeCode Component")).toBeInTheDocument();

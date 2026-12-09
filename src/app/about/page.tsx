@@ -3,7 +3,7 @@
 import Brain from "@/components/brain";
 import { Coffee } from "@/components/coffee";
 import { CoffeeCode } from "@/components/coffeeCode";
-import { skills } from "@/constants";
+import { experiences, skills } from "@/constants";
 import { motion, useInView, useScroll } from "framer-motion";
 import { useRef } from "react";
 
@@ -37,40 +37,32 @@ const AboutPage = () => {
     >
       {/* CONTAINER */}
       <div
-        className=" h-full overflow-scroll scrollbar-hide lg:flex snap-y snap-mandatory scroll-smooth"
+        className="h-full overflow-y-auto scrollbar-hide lg:flex snap-y snap-proximity scroll-smooth"
         ref={containerRef}
       >
         {/* TEXT CONTAINER */}
-        <div className="p-4 sm:p-8 md:p-12 lg:p-16 xl:p-20 flex flex-col gap-24 md:gap-32 lg:gap-48 xl:gap-64 lg:w-2/3 lg:pr-0 xl:w-1/2 snap-y snap-mandatory">
+        <div className="p-4 sm:p-8 md:p-12 lg:p-16 xl:p-20 flex flex-col gap-16 md:gap-24 lg:w-2/3 lg:pr-0 xl:w-1/2">
           {/* BIOGRAPHY CONTAINER */}
-          <div className="flex flex-col gap-12 justify-start min-h-[calc(100vh-6rem)] snap-start">
+          <div className="flex flex-col gap-12 justify-start snap-start">
             {/* BIOGRAPHY TITLE */}
             <h1 className="top-0 font-bold text-2xl lg:text-3xl">BIOGRAPHY</h1>
             {/* BIOGRAPHY DESCRIPTION */}
             <div className="text-lg lg:text-xl space-y-4">
-              <p className="indent-8">
-                With an M.Sc. in Plant Biotechnology, I began my journey
-                exploring the intersection of science and technology. Driven by
-                a love for analytical problem-solving, I transitioned into
-                full-stack web development—where creativity meets logic. Over
-                the past year, I&apos;ve built and deployed multiple real-world
-                applications, working extensively with TypeScript, Next.js,
-                React, Node.js, Express, PostgreSQL, MongoDB, Tailwind CSS,
-                WebSocket, and AWS.
+              <p>
+                I&apos;m a QA Lead and frontend developer at Zendr. I joined in
+                August 2025 to build the Next.js dashboard and its component
+                library, and since July 2026 I&apos;ve led QA: test strategy,
+                Playwright end-to-end tests and API testing. Building software
+                and then trying hard to break it means I care about both
+                halves: how it&apos;s made, and whether it holds up.
               </p>
-              <p className="indent-8">
-                From a real-time drawing tool (Draw.app) and inventory
-                dashboards to appointment systems and e-commerce flows,
-                I&apos;ve independently handled both front-end and back-end
-                responsibilities—designing responsive interfaces, building REST
-                and WebSocket APIs, and managing cloud infrastructure.
-              </p>
-              <p className="indent-8">
-                This journey from biotech to tech reflects my passion for
-                continuous learning, system design, and building solutions that
-                make an impact. I&apos;m excited to keep evolving and
-                contributing to meaningful projects in the ever-growing world
-                of web development.
+              <p>
+                I came to tech from science. An M.Sc. in Plant Biotechnology
+                taught me to form a hypothesis, test it and trust the data, a
+                habit that carries straight into debugging. Outside work I build
+                full-stack projects like Draw.app, a real-time collaborative
+                drawing tool made with Next.js, Express, WebSockets and
+                PostgreSQL.
               </p>
             </div>
             {/* BIOGRAPHY QUOTE  */}
@@ -194,104 +186,61 @@ const AboutPage = () => {
             <motion.div
               initial={{ x: "-100vw" }}
               animate={isExperienceRefInView ? { x: 0 } : {}}
-              // transition={{ delay: 0.1, duration: 0.4 }}
-              className="overflow-y-scroll h-full scrollbar-hide"
             >
               <div className="container">
-                {/* EXPERIENCE LIST ITEM  */}
-                <div className="flex justify-between h-48 pt-8">
-                  {/* LEFT */}
-                  <div className=" w-1/3">
-                    {/* JOB TITLE */}
-                    <div className="bg-white p-3 font-semibold rounded-s-lg rounded-b-lg">
-                      Building projects
+                {experiences.map((item, index) => {
+                  // Phones: one column, line on the left, every card on the
+                  // right. md and up: cards alternate around a centred line.
+                  const onLeft = index % 2 === 0;
+                  const card = (
+                    <div
+                      className={`flex-1 md:flex-none md:w-1/3 pl-4 md:pl-0 pb-8 order-last md:order-none`}
+                    >
+                      {/* JOB TITLE (corner nearest the line stays square) */}
+                      <div
+                        className={`bg-white p-3 font-semibold rounded-b-lg rounded-tr-lg ${
+                          onLeft ? "md:rounded-tr-none md:rounded-tl-lg" : ""
+                        }`}
+                      >
+                        {item.title}
+                        <span className="block text-sm font-normal text-gray-600">
+                          {item.org}
+                        </span>
+                      </div>
+                      {/* JOB DESCRIPTION */}
+                      <div className="p-3 text-sm lg:text-base italic">
+                        {item.description}
+                      </div>
+                      {/* JOB DATE */}
+                      <div className="p-3 text-red-600 text-sm font-semibold">
+                        {item.date}
+                      </div>
+                      {/* JOB LOCATION */}
+                      <div className="p-3 w-fit rounded bg-white text-sm font-semibold">
+                        {item.location}
+                      </div>
                     </div>
-                    {/* JOB DESCRIPTION */}
-                    <div className="p-3 text-sm lg:text-base italic">
-                      Aspiring to find a job in IT
+                  );
+                  const spacer = <div className="hidden md:block md:w-1/3" />;
+                  return (
+                    /* EXPERIENCE LIST ITEM */
+                    <div
+                      key={`${item.org}-${item.title}`}
+                      className="flex md:justify-between min-h-48 first:pt-8"
+                    >
+                      {onLeft ? card : spacer}
+                      {/* CENTER */}
+                      <div className="w-6 md:w-1/6 shrink-0 flex justify-center order-first md:order-none">
+                        {/* LINE */}
+                        <div className="w-1 h-full bg-gray-700 rounded relative flex justify-center">
+                          {/* LINE CIRCLE */}
+                          <div className="-top-2 absolute w-5 h-5 rounded-full ring-4 ring-red-400 bg-white"></div>
+                        </div>
+                      </div>
+                      {onLeft ? spacer : card}
                     </div>
-                    {/* JOB DATE */}
-                    <div className="p-3 text-red-600 text-sm font-semibold">
-                      2023 - Present
-                    </div>
-                    {/* JOB LOCATION */}
-                    <div className="p-3 w-fit rounded bg-white text-sm font-semibold">
-                      Remote
-                    </div>
-                  </div>
-                  {/* CENTER */}
-                  <div className=" w-1/6 flex justify-center">
-                    {/* LINE  */}
-                    <div className="w-1 h-full bg-gray-700 rounded relative flex justify-center">
-                      {/* LINE CIRCLE  */}
-                      <div className=" -top-2 absolute w-5 h-5 rounded-full ring-4 ring-red-400 bg-white"></div>
-                    </div>
-                  </div>
-                  {/* RIGHT */}
-                  <div className=" w-1/3"></div>
-                </div>
-                <div className="flex justify-between h-48 ">
-                  {/* LEFT */}
-                  <div className=" w-1/3 "></div>
-                  {/* CENTER */}
-                  <div className=" w-1/6 flex justify-center">
-                    {/* LINE  */}
-                    <div className="w-1 h-full bg-gray-700 rounded relative flex justify-center">
-                      {/* LINE CIRCLE  */}
-                      <div className=" -top-2 absolute w-5 h-5 rounded-full ring-4 ring-red-400 bg-white"></div>
-                    </div>
-                  </div>
-                  {/* RIGHT */}
-                  <div className=" w-1/3">
-                    {/* JOB TITLE */}
-                    <div className="bg-white p-3 font-semibold rounded-e-lg rounded-b-lg">
-                      Web Developer
-                    </div>
-                    {/* JOB DESCRIPTION */}
-                    <div className="p-3 text-sm lg:text-base italic">
-                      Aspiring to find a job in Web Dev
-                    </div>
-                    {/* JOB DATE */}
-                    <div className="p-3 text-red-600 text-sm font-semibold">
-                      2023 - Present
-                    </div>
-                    {/* JOB LOCATION */}
-                    <div className="p-3 w-fit rounded bg-white text-sm font-semibold">
-                      Remote
-                    </div>
-                  </div>
-                </div>
-                <div className="flex justify-between h-48">
-                  {/* LEFT */}
-                  <div className=" w-1/3">
-                    {/* JOB TITLE */}
-                    <div className="bg-white p-3 font-semibold rounded-s-lg rounded-b-lg">
-                      Delta 2.0 by Apna College
-                    </div>
-                    {/* JOB DESCRIPTION */}
-                    <div className="p-3 text-sm lg:text-base italic">
-                      Aspiring to find a job in Web Dev
-                    </div>
-                    {/* JOB DATE */}
-                    <div className="p-3 text-red-600 text-sm font-semibold">
-                      2023 - 2024
-                    </div>
-                    {/* JOB LOCATION */}
-                    <div className="p-3 w-fit rounded bg-white text-sm font-semibold">
-                      Remote
-                    </div>
-                  </div>
-                  {/* CENTER */}
-                  <div className=" w-1/6 flex justify-center">
-                    {/* LINE  */}
-                    <div className="w-1 h-full bg-gray-700 rounded relative flex justify-center">
-                      {/* LINE CIRCLE  */}
-                      <div className=" -top-2 absolute w-5 h-5 rounded-full ring-4 ring-red-400 bg-white"></div>
-                    </div>
-                  </div>
-                  {/* RIGHT */}
-                  <div className=" w-1/3"></div>
-                </div>
+                  );
+                })}
               </div>
             </motion.div>
           </div>

@@ -19,9 +19,11 @@ import {
   Cypress,
   Docker,
   Express,
+  Gcp,
   Git,
   Github,
   Html5,
+  Jest,
   JavaScript,
   Linux,
   MaterialUi,
@@ -32,9 +34,11 @@ import {
   NodeJs1,
   Postgres,
   Postman,
+  Playwright,
   PrismaORM,
   RadixUi,
   React,
+  Redux,
   Sass,
   ShadCn,
   Tailwind,
@@ -156,7 +160,11 @@ export const Cursor = () => {
       {cursorOver === "radix-ui" && <RadixUi />}
       {cursorOver === "motion.dev" && <MotionDev />}
       {cursorOver === "zustand" && <Zustand />}
-      {cursorOver === "cypress" && <Cypress />} 
+      {cursorOver === "cypress" && <Cypress />}
+      {cursorOver === "playwright" && <Playwright />}
+      {cursorOver === "jest" && <Jest />}
+      {cursorOver === "redux" && <Redux />}
+      {cursorOver === "gcp" && <Gcp />}
     </motion.div>
   );
 };

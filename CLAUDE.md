@@ -37,7 +37,8 @@ Tailwind CSS 3, framer-motion, zustand.
   `transitionProvider`, `copyEmail`, `icons.tsx` (brand/tech SVGs),
   illustration SVGs.
 - `src/store/` — zustand stores (`cursorStore`, `navStore`).
-- `src/constants/` — `skills` list (drives About page and cursor icons).
+- `src/constants/` — `skills` (About page groups + cursor icons; titles are
+  cursor keys) and `experiences` (About page timeline, newest first).
 - Portfolio projects are defined inline in `src/app/portfolio/page.tsx`.
 - SEO: site-wide metadata in `src/app/layout.tsx`; each route has a tiny
   `layout.tsx` exporting its title/description (pages are client components
