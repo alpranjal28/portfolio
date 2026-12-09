@@ -118,6 +118,10 @@ in a gradient frame (`aspect-[16/10]`, image `object-contain`), title + year
 (`text-accent`), 1–2 sentence summary, tags, then **live site** (primary)
 and **source** (secondary) links with descriptive `aria-label`s. One
 featured project gets a wider two-column card on top with a few highlights.
+A project may set `video` (constants) to show a looping preview instead of the
+screenshot: muted, plays only on screen, poster under reduced motion, always
+with a pause button (`components/projectVideo.tsx`). Keep clips ~15s, 720p,
+WebM + MP4 under ~1 MB each, in `public/projects/`.
 
 **Tag** (read-only tech list): a list item, not a button —
 `rounded px-2 py-0.5 text-xs md:text-sm font-medium ring-2 ring-ink`;

@@ -8,7 +8,12 @@ import { ArrowUpRight, Github } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 
-import { featuredProject as featured, projects, type Project } from "@/constants";
+import {
+  featuredProject as featured,
+  projects,
+  type Project,
+} from "@/constants";
+import { ProjectVideo } from "@/components/projectVideo";
 
 // Project gradients from DESIGN.md, rotated in order.
 const GRADIENTS = [
@@ -25,7 +30,13 @@ const optimizedImage = (url: string) =>
 
 const external = { target: "_blank", rel: "noopener noreferrer" } as const;
 
-const Tags = ({ tags, highlight = [] }: { tags: string[]; highlight?: string[] }) => (
+const Tags = ({
+  tags,
+  highlight = [],
+}: {
+  tags: string[];
+  highlight?: string[];
+}) => (
   <ul className="flex flex-wrap gap-2 px-0.5" aria-label="Built with">
     {tags.map((tag) => (
       <li
@@ -73,22 +84,29 @@ const Screenshot = ({
   gradient: string;
   priority?: boolean;
   sizes: string;
-}) => (
-  <div
-    className={`relative aspect-[16/10] rounded-lg bg-gradient-to-br ${gradient} overflow-hidden`}
-  >
-    <div className="absolute inset-4 md:inset-6">
-      <Image
-        src={optimizedImage(project.img)}
-        alt={`Screenshot of ${project.title}`}
-        fill
-        priority={priority}
-        sizes={sizes}
-        className="object-contain drop-shadow-lg"
-      />
+}) =>
+  project.video ? (
+    // Video previews are 16:9: pad the frame around them instead of fixing
+    // its ratio, so the recording isn't letterboxed.
+    <div className={`rounded-lg bg-gradient-to-br ${gradient} p-4 md:p-6`}>
+      <ProjectVideo {...project.video} />
     </div>
-  </div>
-);
+  ) : (
+    <div
+      className={`relative aspect-[16/10] rounded-lg bg-gradient-to-br ${gradient} overflow-hidden`}
+    >
+      <div className="absolute inset-4 md:inset-6">
+        <Image
+          src={optimizedImage(project.img)}
+          alt={`Screenshot of ${project.title}`}
+          fill
+          priority={priority}
+          sizes={sizes}
+          className="object-contain drop-shadow-lg"
+        />
+      </div>
+    </div>
+  );
 
 const reveal = {
   initial: { opacity: 0, y: 24 },
@@ -108,7 +126,9 @@ const PortfolioPage = () => (
       <div className="px-4 sm:px-8 md:px-12 lg:px-20 xl:px-48 pt-8 pb-16 flex flex-col gap-12">
         {/* header */}
         <header className="flex flex-col gap-3">
-          <h1 className="font-bold text-4xl lg:text-5xl tracking-wide">MY WORK</h1>
+          <h1 className="font-bold text-4xl lg:text-5xl tracking-wide">
+            MY WORK
+          </h1>
           <p className="text-lg lg:text-xl max-w-2xl">
             Things I&apos;ve built, and then tried hard to break.
           </p>
@@ -140,7 +160,10 @@ const PortfolioPage = () => (
             <ul className="flex flex-col gap-2 text-muted-strong">
               {featured.highlights?.map((h) => (
                 <li key={h} className="flex gap-2">
-                  <span className="mt-2 w-1.5 h-1.5 shrink-0 rounded-full bg-ink" aria-hidden />
+                  <span
+                    className="mt-2 w-1.5 h-1.5 shrink-0 rounded-full bg-ink"
+                    aria-hidden
+                  />
                   {h}
                 </li>
               ))}
@@ -151,7 +174,10 @@ const PortfolioPage = () => (
         </motion.article>
 
         {/* grid */}
-        <section aria-labelledby="more-projects" className="flex flex-col gap-6">
+        <section
+          aria-labelledby="more-projects"
+          className="flex flex-col gap-6"
+        >
           <h2
             id="more-projects"
             className="text-sm font-semibold uppercase tracking-wider text-muted"
@@ -188,7 +214,9 @@ const PortfolioPage = () => (
         {/* closing */}
         <section className="flex flex-col md:flex-row items-center justify-center gap-4 md:gap-12 text-center md:text-left">
           <div className="flex flex-col gap-2">
-            <h2 className="font-bold text-2xl lg:text-3xl">HAVE A PROJECT IN MIND?</h2>
+            <h2 className="font-bold text-2xl lg:text-3xl">
+              HAVE A PROJECT IN MIND?
+            </h2>
             <p className="text-lg">I&apos;d love to hear about it.</p>
           </div>
           <div className="relative">

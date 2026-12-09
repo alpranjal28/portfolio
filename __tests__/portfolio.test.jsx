@@ -20,6 +20,20 @@ describe("PortfolioPage", () => {
     );
   });
 
+  it("previews Draw.app with a muted looping video and a pause button", () => {
+    const featured = document.querySelector('[data-test="featured-project"]');
+    const video = featured.querySelector("video");
+    expect(video).toHaveAttribute("poster", featuredProject.video.poster);
+    expect(video).toHaveAttribute("aria-label", featuredProject.video.label);
+    expect(video.muted).toBe(true);
+    expect(video.loop).toBe(true);
+    expect([...video.querySelectorAll("source")].map((s) => s.getAttribute("src"))).toEqual([
+      featuredProject.video.webm,
+      featuredProject.video.mp4,
+    ]);
+    expect(within(featured).getByRole("button", { name: "Play preview" })).toBeInTheDocument();
+  });
+
   it("shows every other project as a card", () => {
     const cards = document.querySelectorAll('[data-test="project-card"]');
     expect(cards).toHaveLength(projects.length);

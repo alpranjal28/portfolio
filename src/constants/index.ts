@@ -171,6 +171,12 @@ export type Project = {
   /** Tags drawn solid black (e.g. testing tools), so the QA side stands out. */
   highlightTags?: string[];
   img: string;
+  /**
+   * Optional looping preview shown instead of `img` (muted, plays while on
+   * screen). Files live in public/projects; `poster` is the still for
+   * reduced motion and before playback.
+   */
+  video?: { webm: string; mp4: string; poster: string; label: string };
   live: string;
   source?: string;
 };
@@ -195,6 +201,13 @@ export const featuredProject: Project = {
   ],
   highlightTags: ["Playwright"],
   img: "https://res.cloudinary.com/dn0nsms3w/image/upload/v1796666253/intro-v2_ep5n3k.png",
+  video: {
+    webm: "/projects/draw-app.webm?v=2",
+    mp4: "/projects/draw-app.mp4?v=2",
+    poster: "/projects/draw-app-poster.webp?v=2",
+    label:
+      "Screen recording: two people build a colourful launch-plan flow chart together in Draw.app, with live cursors, connected arrows, hatched shapes and a laser pointer.",
+  },
   live: "https://draw.altherius.in/",
   source: `${CONTACT.github}/mspaint`,
 };
