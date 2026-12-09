@@ -1,0 +1,49 @@
+# CLAUDE.md
+
+Personal portfolio site — Next.js 15 (App Router), React 19, TypeScript,
+Tailwind CSS 3, framer-motion, zustand.
+
+## Commands
+
+- `npm run dev` — dev server (Turbopack) at http://localhost:3000
+- `npm run build` — static export to `out/` (`output: "export"`)
+- `npm run lint` — ESLint (next config)
+- `npm test` — Jest + Testing Library (`__tests__/`)
+- `npm run test:e2e` — Cypress against the dev server (`cypress/e2e/`)
+- Type check: `npx tsc --noEmit`
+
+## Design
+
+**Follow `DESIGN.md` for every UI change.** Key rules:
+- Pages render inside `TransitionProvider`, which owns the gradient
+  background, navbar (`h-24`) and route curtains. A page must fill `h-full`
+  and never be taller — no `h-screen`/`100vh` inside pages.
+- Wrap each page in the standard enter animation
+  (`motion.div`, `y: "-200vh" → "0%"`, 0.5s).
+- Black primary, pastel gradients, red-400 accents; no dark-theme sections.
+- Clickable things are `<Link>`/`<button>` so the custom cursor picks them up;
+  use `about="copy"` / `about="<tech>"` for cursor icons.
+
+## Architecture
+
+- `src/app/` — routes: `/` (home), `/about`, `/portfolio`, `/contact`,
+  `not-found.tsx`. Pages are client components (framer-motion).
+- `src/components/` — navbar (desktop + `navbarMobile`), `cursor`,
+  `transitionProvider`, `copyEmail`, `icons.tsx` (brand/tech SVGs),
+  illustration SVGs.
+- `src/store/` — zustand stores (`cursorStore`, `navStore`).
+- `src/constants/` — `skills` list (drives About page and cursor icons).
+- Portfolio projects are defined inline in `src/app/portfolio/page.tsx`.
+
+## Gotchas
+
+- **Static export:** no API routes, no server actions, no runtime server
+  code. Anything random/time-based must run on the client (`useEffect`),
+  otherwise it is frozen at build time.
+- Contact form uses EmailJS from the browser; keys come from
+  `NEXT_PUBLIC_SERVICE_EMAIL_ID`, `NEXT_PUBLIC_TEMPLATE_ID`,
+  `NEXT_PUBLIC_PUBLIC_KEY` in `.env.local` (never commit it).
+- Images are `unoptimized`; remote hosts must be allowed in
+  `next.config.mjs`.
+- Toasts: one `ToastContainer` lives in `layout.tsx`; just call `toast()`.
+- Tests rely on `data-test` attributes — keep them when editing markup.

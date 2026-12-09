@@ -1,0 +1,149 @@
+# Design System
+
+The visual language of this portfolio. Everything new should look like it
+belongs next to the existing pages. When in doubt, copy an existing pattern
+from the page listed under **Reference** rather than inventing a new one.
+
+**Personality:** light, playful, high-contrast. Soft pastel backgrounds,
+solid black interactive elements, generous whitespace, and motion everywhere
+(page curtains, slide-ins, a custom cursor). Copy is casual and friendly.
+
+---
+
+## 1. Color
+
+Tailwind default palette only — no custom colors in `tailwind.config.ts`.
+
+| Role | Classes | Used for |
+|---|---|---|
+| Page background | `bg-gradient-to-b from-blue-100 to-red-200` | Set once in `TransitionProvider`. Never set a page background yourself. |
+| Ink / primary | `bg-black`, `text-black`, `ring-black` | Primary buttons, active nav link, logo, timeline line, cursor icons |
+| On primary | `text-white` | Text on black |
+| Hover | `hover:bg-gray-700 hover:text-white` | Nav links, skill chips |
+| Accent | `bg-red-400`, `ring-red-400`, `text-red-600` | Small highlights only: skill dots, timeline nodes, dates |
+| Surface | `bg-white` | Cards/labels on the gradient (experience timeline) |
+| Muted text | `text-gray-600`, `text-gray-700` | Secondary labels (e.g. "404") |
+| Project cards | `bg-gradient-to-r` + one of `from-blue-300 to-violet-300`, `from-violet-300 to-purple-300`, `from-purple-300 to-red-300`, `from-red-300 to-blue-300` | Portfolio cards; rotate through in this order, white text on top |
+| Overlays | `bg-black` | Page-transition curtains, mobile menu |
+
+Rules:
+- Pastels are **300 or lighter**; saturated colors (500+) only as tiny accents.
+- Don't introduce dark sections (`zinc-900`, `slate-800`…) or blue→purple
+  button gradients. *Known exception:* the contact form card currently uses
+  them — treat it as legacy, not as a pattern to copy.
+
+## 2. Typography
+
+Font: **Inter** via `next/font` (set in `layout.tsx`). No other fonts.
+
+| Level | Classes | Example |
+|---|---|---|
+| Display | `text-6xl md:text-8xl` (bold optional), `tracking-wider` for big headlines | "My Works", 404 heading |
+| Hero headline | `text-4xl md:text-6xl font-semibold` | Home page |
+| Project title | `text-5xl xl:text-7xl font-bold tracking-wide` | Portfolio cards |
+| Section title | `font-bold text-2xl lg:text-3xl` **UPPERCASE** | BIOGRAPHY, SKILLS, EXPERIENCE |
+| Sub-heading | `text-lg lg:text-xl font-medium capitalize` | Skill groups |
+| Body | `text-lg lg:text-xl` (long text), `md:text-xl lg:text-2xl` (hero intro) | |
+| Small / meta | `text-sm`, `italic` for quotes & descriptions | Timeline |
+
+Link and button labels are lowercase and conversational ("view my work",
+"contact me", "take me home").
+
+## 3. Layout
+
+- Full-screen app shell: navbar is `h-24`, page area is
+  `h-[calc(100vh-6rem)]`. **Pages must fill `h-full` of that area and never
+  exceed it** — anything taller (e.g. `h-screen`, `100vh`) spills past the
+  gradient and shows a black bar. Scroll inside the page instead.
+- Horizontal padding scale (match the navbar):
+  `px-4 sm:px-8 md:px-12 lg:px-20 xl:px-48`.
+- Desktop splits into two halves: `flex flex-col lg:flex-row` with
+  `lg:w-1/2` children, content centered with `items-center justify-center`.
+- Long pages scroll inside the page container with
+  `overflow-y-auto scrollbar-hide snap-y snap-mandatory scroll-smooth`;
+  each section is `snap-start` and usually `min-h-[calc(100vh-6rem)]`.
+- Vertical rhythm: `gap-4`/`gap-6` within a block, `gap-8`/`gap-12` between
+  blocks, `gap-24 → xl:gap-64` between full sections.
+
+## 4. Components
+
+**Primary button / link**
+```tsx
+<Link className="px-4 py-2 rounded-lg ring-2 ring-black bg-black text-white">view my work</Link>
+```
+**Secondary button** — same, without the fill:
+```tsx
+<Link className="px-4 py-2 rounded-lg ring-2 ring-black">contact me</Link>
+```
+**Chip** (skills, tags)
+```tsx
+<button className="rounded px-4 py-2 text-sm lg:text-base bg-black text-white hover:bg-gray-700 transition-colors flex items-center gap-1">
+  <span className="w-2 h-2 rounded-full bg-red-400" /> label
+</button>
+```
+**Nav link:** `rounded p-1 hover:bg-gray-700 hover:text-white transition-colors`,
+active = `bg-black text-white`.
+
+**Round CTA:** black circle with white text (`rounded-full bg-black text-white`),
+optionally inside a rotating text ring (portfolio "Hire Me").
+
+**White label card:** `bg-white p-3 font-semibold rounded-lg` (one corner
+squared toward its anchor, e.g. `rounded-s-lg rounded-b-lg`).
+
+**Toasts:** `react-toastify`, already mounted in `layout.tsx`
+(bottom-right, dark theme, 1s). Use `toast("...")`; don't add another container.
+
+Radius scale: `rounded` (chips, small), `rounded-lg` (buttons, cards),
+`rounded-xl` (large panels), `rounded-full` (dots, avatar, round CTA).
+
+## 5. Motion (framer-motion)
+
+| Pattern | Spec |
+|---|---|
+| Page enter | Wrap every page: `initial={{ y: "-200vh" }} animate={{ y: "0%" }} transition={{ duration: 0.5 }}` on a `h-full` `motion.div` |
+| Route curtains | Handled by `TransitionProvider` (black panels, 0.4s easeOut). Don't add your own. |
+| Section reveal | `useInView(ref, { once: true })` → slide in from `x: "-100vw"` to `x: 0` |
+| Idle hint | Scroll-mouse icon bobbing: `opacity 0.2→1, y 0→10px`, `repeat: Infinity, duration: 3, easeInOut` |
+| Decorative spin | `rotate: 360`, `duration: 8, ease: "linear", repeat: Infinity` |
+| Press | `whileTap={{ scale: 0.98 }}` |
+| Hover color | `transition-colors` (Tailwind), ~100–300ms |
+
+Keep infinite loops to small decorative elements, never body text.
+
+## 6. Custom cursor
+
+On fine-pointer devices `Cursor` replaces hover feedback with a blurred circle
+that shows an icon. To hook into it:
+- Internal links to `/`, `/about`, `/portfolio`, `/contact` and external
+  `http…` links get icons automatically.
+- Copy-to-clipboard buttons: add `about="copy"`.
+- Skill/tech icons: set `about="<tech name>"` and add a matching branch in
+  `cursor.tsx` (icon in `components/icons.tsx`).
+
+Every clickable element must be an `<a>`/`<Link>` or `<button>` so the cursor
+detects it.
+
+## 7. Icons & imagery
+
+- UI icons: `lucide-react`. Brand/tech icons: `components/icons.tsx`
+  (accept a `color` prop where needed — `white` on black backgrounds).
+- Illustrations are hand-drawn style black-line SVG components (`brain`,
+  `coffee`, `coffeeCode`). New illustrations should match: black strokes,
+  muted fills.
+- `next/image` with `unoptimized` (static export). Remote images only from
+  domains in `next.config.mjs`.
+
+## 8. Voice
+
+Short, warm, a little playful — "Say hello!!", "Lost?", "This page went out
+for coffee and never came back." Avoid corporate phrasing.
+
+## Reference
+
+| Pattern | Best example |
+|---|---|
+| Two-column hero, buttons | `src/app/page.tsx` |
+| Section titles, chips, timeline, scroll hint | `src/app/about/page.tsx` |
+| Gradient cards, snap scroll, round CTA | `src/app/portfolio/page.tsx` |
+| Centered message page | `src/app/not-found.tsx` |
+| Shell, curtains, background | `src/components/transitionProvider.tsx` |
