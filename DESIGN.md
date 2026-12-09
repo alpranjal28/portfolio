@@ -105,6 +105,10 @@ Submit is a full-width primary button; disable it and say "sending…" while
 busy. Status text: `text-green-700` / `text-red-600`, inside an
 `aria-live="polite"` region.
 
+**Sidebar (desktop)** — a sticky `aside` (`w-80 xl:w-96`, `sticky top-16`) holding a
+white profile card and a section progress list drawn like the timeline (line +
+`ring-red-400` dots; reached dots fill `bg-red-400`). Hidden below `lg`.
+
 **Toasts:** `react-toastify`, already mounted in `layout.tsx`
 (bottom-right, dark theme, 1s). Use `toast("...")`; don't add another container.
 
@@ -158,7 +162,8 @@ for coffee and never came back." Avoid corporate phrasing.
 | Pattern | Best example |
 |---|---|
 | Two-column hero, buttons | `src/app/page.tsx` |
-| Section titles, chips, timeline, scroll hint | `src/app/about/page.tsx` |
+| Section titles, chips, timeline, scroll hint | `src/components/about/sections.tsx` |
+| Sticky sidebar: profile card + section progress | `src/app/about/page.tsx` |
 | Gradient cards, snap scroll, round CTA | `src/app/portfolio/page.tsx` |
 | Centered message page | `src/app/not-found.tsx` |
 | Form, labelled inputs, contact links | `src/app/contact/page.tsx` |

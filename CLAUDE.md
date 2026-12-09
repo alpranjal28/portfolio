@@ -40,6 +40,9 @@ Tailwind CSS 3, framer-motion, zustand.
 - `src/constants/` — `skills` (About page groups + cursor icons; titles are
   cursor keys) and `experiences` (About page timeline, newest first).
 - Portfolio projects are defined inline in `src/app/portfolio/page.tsx`.
+- About page: sections live in `src/components/about/sections.tsx`; the page
+  adds a desktop sidebar (profile card + section progress via
+  `useActiveSection`). Section ids: `about-me`, `skills`, `experience`, `next`.
 - SEO: site-wide metadata in `src/app/layout.tsx`; each route has a tiny
   `layout.tsx` exporting its title/description (pages are client components
   and can't export metadata). Spread `baseOpenGraph` from

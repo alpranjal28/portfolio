@@ -1,10 +1,11 @@
-import { screen, render } from "@testing-library/react";
+import { screen, render, within } from "@testing-library/react";
 import AboutPage from "../src/app/about/page";
 
 // mock next/image
 jest.mock("next/image", () => ({
   __esModule: true,
-  default: (props) => (
+  // eslint-disable-next-line no-unused-vars
+  default: ({ fill, ...props }) => (
     <img {...props} priority={props.priority ? "true" : undefined} />
   ),
 }));
@@ -54,7 +55,8 @@ describe("AboutPage", () => {
     ).toBeInTheDocument();
 
     // Check for experience items
-    expect(screen.getByText("QA Lead & Frontend Developer")).toBeInTheDocument();
+    // (also shown in the sidebar profile card, checked below)
+    expect(screen.getAllByText("QA Lead & Frontend Developer")).toHaveLength(2);
     expect(screen.getByText("Full-stack Developer")).toBeInTheDocument();
     expect(screen.getByText("M.Sc. Plant Biotechnology")).toBeInTheDocument();
 
@@ -69,7 +71,22 @@ describe("AboutPage", () => {
     expect(screen.getByText("LIKE WHAT YOU SEE?")).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "contact me" })).toHaveAttribute("href", "/contact");
 
-    // Check for CoffeeCode component
-    expect(screen.getByText("CoffeeCode Component")).toBeInTheDocument();
+    // Sidebar: profile card and section progress
+    const sidebar = screen.getByRole("complementary");
+    expect(within(sidebar).getByText("Pranjal Lakra")).toBeInTheDocument();
+    expect(within(sidebar).getByRole("link", { name: "LinkedIn" })).toBeInTheDocument();
+    expect(within(sidebar).getByRole("link", { name: "say hello" })).toHaveAttribute("href", "/contact");
+    const sections = within(sidebar).getByRole("navigation", { name: "Sections on this page" });
+    expect(within(sections).getAllByRole("button").map((b) => b.textContent)).toEqual([
+      "About me",
+      "Skills",
+      "Experience",
+      "Get in touch",
+    ]);
+    // jsdom has no layout, so which section is current can't be tested here;
+    // just check exactly one is marked.
+    expect(
+      within(sections).getAllByRole("button").filter((b) => b.getAttribute("aria-current") === "location")
+    ).toHaveLength(1);
   });
 });
