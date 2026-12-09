@@ -39,9 +39,9 @@ describe("AboutPage", () => {
     render(<AboutPage />);
 
     // renders heading
-    expect(screen.getByText("BIOGRAPHY")).toBeInTheDocument();
+    expect(screen.getByText("ABOUT ME")).toBeInTheDocument();
     expect(screen.getByText("SKILLS")).toBeInTheDocument();
-    expect(screen.getByText("EXPERIENCES SO FAR")).toBeInTheDocument();
+    expect(screen.getByText("EXPERIENCE")).toBeInTheDocument();
 
     // Check for biography content
     expect(
@@ -57,6 +57,17 @@ describe("AboutPage", () => {
     expect(screen.getByText("QA Lead & Frontend Developer")).toBeInTheDocument();
     expect(screen.getByText("Full-stack Developer")).toBeInTheDocument();
     expect(screen.getByText("M.Sc. Plant Biotechnology")).toBeInTheDocument();
+
+    // Skill groups use friendly labels and the core stack is highlighted
+    expect(screen.getByText("Core stack")).toBeInTheDocument();
+    expect(screen.getByText("DevOps")).toBeInTheDocument();
+    expect(screen.getByText("Libraries & UI")).toBeInTheDocument();
+
+    // Experience highlights and closing call to action
+    expect(screen.getByText(/Lead QA: test strategy/)).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /see the projects/i })).toHaveAttribute("href", "/portfolio");
+    expect(screen.getByText("LIKE WHAT YOU SEE?")).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "contact me" })).toHaveAttribute("href", "/contact");
 
     // Check for CoffeeCode component
     expect(screen.getByText("CoffeeCode Component")).toBeInTheDocument();

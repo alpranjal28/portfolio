@@ -74,12 +74,18 @@ Link and button labels are lowercase and conversational ("view my work",
 ```tsx
 <Link className="px-4 py-2 rounded-lg ring-2 ring-black">contact me</Link>
 ```
-**Chip** (skills, tags)
+**Chip** (skills, tags) — outlined by default; solid black only for the few
+items being highlighted (e.g. "Core stack"), so emphasis stays meaningful:
 ```tsx
-<button className="rounded px-4 py-2 text-sm lg:text-base bg-black text-white hover:bg-gray-700 transition-colors flex items-center gap-1">
+<button className="rounded px-3 py-1.5 text-sm lg:text-base ring-2 ring-black hover:bg-black hover:text-white transition-colors flex items-center gap-1.5">
   <span className="w-2 h-2 rounded-full bg-red-400" /> label
 </button>
 ```
+Highlighted: `rounded-lg px-5 py-3 font-semibold bg-black text-white hover:bg-gray-700`.
+
+**Group label** (small index heading above a set of chips):
+`text-sm font-semibold uppercase tracking-wider text-gray-600`.
+
 **Nav link:** `rounded p-1 hover:bg-gray-700 hover:text-white transition-colors`,
 active = `bg-black text-white`.
 

@@ -131,7 +131,7 @@ export const Cursor = () => {
       {cursorOver === "css" && <Css3 />}
       {cursorOver === "node.js" && <NodeJs1 />}
       {cursorOver === "tailwind" && <Tailwind />}
-      {cursorOver === "nextjs" && <NextJs />}
+      {cursorOver === "next.js" && <NextJs />}
       {cursorOver === "linux" && <Linux />}
       {cursorOver === "github" && <Github color="white" />}
       {cursorOver === "mongodb" && <Mongo1 />}

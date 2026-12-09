@@ -10,7 +10,7 @@ export const skills = [
 
   // Frontend
   { title: "React", type: "frontend" },
-  { title: "NextJS", type: "frontend" },
+  { title: "Next.js", type: "frontend" },
   { title: "Tailwind", type: "frontend" },
   { title: "Sass", type: "frontend" },
   { title: "Bootstrap", type: "frontend" },
@@ -61,10 +61,36 @@ export const skills = [
   { title: "Twilio", type: "tools" },
 ];
 
+/** Display names for skill groups (the `type` keys above). */
+export const skillGroupLabels: Record<string, string> = {
+  language: "Languages",
+  frontend: "Frontend",
+  backend: "Backend",
+  database: "Databases",
+  "testing & QA": "Testing & QA",
+  cloud: "Cloud",
+  devops: "DevOps",
+  library: "Libraries & UI",
+  tools: "Tools",
+};
+
+/** Highlighted above the full list. Titles must match entries in `skills`. */
+export const coreSkills = [
+  "TypeScript",
+  "React",
+  "Next.js",
+  "Node.js",
+  "PostgreSQL",
+  "Playwright",
+];
+
 export type Experience = {
   title: string;
   org: string;
   description: string;
+  highlights?: string[];
+  tags?: string[];
+  link?: { label: string; url: string };
   date: string;
   location: string;
 };
@@ -75,15 +101,27 @@ export const experiences: Experience[] = [
     title: "QA Lead & Frontend Developer",
     org: "Zendr",
     description:
-      "Leading QA since July 2026: test strategy, Playwright E2E and API testing. Joined as frontend developer on the Next.js dashboard.",
+      "QA Lead since July 2026, after joining as frontend developer in August 2025.",
+    highlights: [
+      "Lead QA: test strategy, Playwright end-to-end suites and API testing",
+      "Architected the Next.js 15 dashboard with React Server Components",
+      "Cut redundant API calls with Zustand and encrypted local caching",
+      "Turned Figma designs into a reusable component library",
+    ],
+    tags: ["Playwright", "Next.js", "TypeScript", "Zustand"],
     date: "Aug 2025 – Present",
     location: "Remote (London, UK)",
   },
   {
     title: "Full-stack Developer",
     org: "Freelance & personal projects",
-    description:
-      "Built and shipped full-stack apps, from Draw.app (real-time collaborative drawing) to an Airbnb clone and a food ordering app.",
+    description: "Built and shipped full-stack apps end to end.",
+    highlights: [
+      "Draw.app: real-time collaborative drawing over WebSockets, in a Turborepo monorepo",
+      "Airbnb clone: MVC app with auth, listings and bookings",
+    ],
+    tags: ["Next.js", "Express", "WebSocket", "PostgreSQL", "MongoDB"],
+    link: { label: "See the projects", url: "/portfolio" },
     date: "2023 – 2025",
     location: "Remote",
   },
