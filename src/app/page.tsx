@@ -1,5 +1,11 @@
 "use client";
+
+// Home: role-first headline, a short intro, the core stack as chips, and a
+// "latest work" teaser (the featured project). The portrait shrinks on phones
+// so the headline stays above the fold.
+import { coreSkills, featuredProject } from "@/constants";
 import { motion } from "framer-motion";
+import { ArrowRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -11,66 +17,114 @@ export default function Homepage() {
       animate={{ y: "0%" }}
       transition={{ duration: 0.5 }}
     >
-      <div className="flex flex-col lg:flex-row min-h-full px-4 sm:px-8 md:px-12 lg:px-20 xl:px-48">
+      <div className="flex flex-col lg:flex-row min-h-full px-4 sm:px-8 md:px-12 lg:px-20 xl:px-48 gap-4 lg:gap-12">
         {/* IMAGE CONTAINER */}
-        <div className="lg:w-1/2 flex items-center justify-center">
+        <div className="lg:w-1/2 flex items-center justify-center pt-4 lg:pt-0">
           <Image
-            src={"/hero.png"}
-            alt="image"
-            width={200}
-            height={200}
-            className="object-contain"
-            priority={true}
-            style={{
-              height: "auto",
-              width: "auto",
-            }}
+            src="/hero.png"
+            alt="Illustrated portrait of Pranjal"
+            width={616}
+            height={768}
+            priority
+            sizes="(min-width: 1024px) 40vw, 50vw"
+            className="w-auto h-48 sm:h-64 lg:h-auto lg:max-h-[75vh] object-contain"
           />
         </div>
+
         {/* TEXT CONTAINER */}
-        <div className="lg:w-1/2 flex flex-col gap-8 items-center justify-center py-8">
-          {/* TITLE  */}
-          <h1 className="text-4xl md:text-5xl xl:text-6xl group font-semibold z-10">
-            Crafting{" "}
-            <span className="group-hover:text-pink-600 transition-all">
-              Scalable
-            </span>{" "}
-            Solutions, One Line of <span className="group-hover:text-orange-400 transition-all">Code</span>{" "}
-            at a Time
-          </h1>
-          <p className="md:text-xl">
-            Hello! I&apos;m Pranjal, a full-stack web developer passionate about
-            building scalable, user-focused web applications. With experience
-            across the modern web stack—including TypeScript, Next.js, Node.js,
-            Express, PostgreSQL, MongoDB, WebSockets, Tailwind CSS, and Cloud
-            solutions like AWS and Oracle—I specialize in turning complex ideas
-            into performant, real-world solutions. My projects range from
-            real-time collaboration tools to healthcare systems and e-commerce
-            apps, reflecting my commitment to clean architecture, responsive UI,
-            and cloud-native design. Let&apos;s connect and create something
-            impactful together!
+        <div className="lg:w-1/2 flex flex-col gap-6 lg:gap-4 2xl:gap-8 justify-center pb-8 lg:py-4 2xl:py-8">
+          <div className="flex flex-col gap-4">
+            <h1 className="text-4xl md:text-5xl 2xl:text-6xl font-semibold">
+              {/* One string: a lone {" "} text node gets dropped from the
+                  accessible name when the line wraps here ("tobreak"). */}
+              {"I build web apps, then try hard to "}
+              <span className="whitespace-nowrap underline decoration-wavy decoration-red-400 decoration-2 underline-offset-[0.2em]">
+                break them
+              </span>.
+            </h1>
+            <p className="text-lg md:text-xl font-medium flex items-center gap-2">
+              <span className="w-2.5 h-2.5 rounded-full bg-red-400" aria-hidden />
+              QA Lead &amp; Frontend Developer at Zendr
+            </p>
+          </div>
+
+          <p className="md:text-xl lg:text-lg 2xl:text-xl">
+            Hi, I&apos;m Pranjal. I build the Next.js dashboard at Zendr and lead
+            its QA, from test strategy to Playwright end-to-end suites. I came to
+            code from science, so I treat every feature like an experiment: test
+            it, measure it, and trust the data.
           </p>
+
+          {/* CORE STACK */}
+          <ul className="flex flex-wrap gap-2" aria-label="Core stack">
+            {coreSkills.map((title) => (
+              <li key={title}>
+                <button
+                  type="button"
+                  about={title}
+                  className="rounded-lg px-3 py-1.5 text-sm 2xl:text-base font-semibold bg-black text-white hover:bg-gray-700 transition-colors"
+                >
+                  {title}
+                </button>
+              </li>
+            ))}
+          </ul>
+
           {/* BUTTONS */}
-          <div className="w-full flex flex-wrap gap-4">
+          <div className="flex flex-wrap gap-4">
             <Link
-              href={"/portfolio"}
+              href="/portfolio"
               className="px-4 py-2 rounded-lg ring-2 ring-black bg-black text-white hover:bg-gray-700 hover:ring-gray-700 transition-colors"
             >
               view my work
             </Link>
             <Link
-              href={"/about"}
+              href="/about"
               className="px-4 py-2 rounded-lg ring-2 ring-black hover:bg-black hover:text-white transition-colors"
             >
               about me
             </Link>
             <Link
-              href={"/contact"}
+              href="/contact"
               className="px-4 py-2 rounded-lg ring-2 ring-black hover:bg-black hover:text-white transition-colors"
             >
               contact me
             </Link>
           </div>
+
+          {/* LATEST WORK */}
+          <Link
+            href="/portfolio"
+            data-test="latest-work"
+            className="group self-start max-w-md flex items-center gap-4 rounded-lg bg-white p-2 pr-4 hover:shadow-lg transition-shadow"
+          >
+            <span className="relative shrink-0 w-24 aspect-[16/10] rounded bg-gradient-to-br from-blue-300 to-violet-300 overflow-hidden">
+              <Image
+                src={featuredProject.img.replace(
+                  "/image/upload/",
+                  "/image/upload/f_auto,q_auto,c_limit,w_300/"
+                )}
+                alt=""
+                fill
+                sizes="96px"
+                className="object-contain p-1.5"
+              />
+            </span>
+            <span className="flex flex-col text-sm">
+              <span className="text-xs font-semibold uppercase tracking-wider text-gray-600">
+                latest work
+              </span>
+              <span className="font-semibold">{featuredProject.title}</span>
+              <span className="text-gray-700">
+                A real-time whiteboard with 52 Playwright specs
+              </span>
+            </span>
+            <ArrowRight
+              size={18}
+              aria-hidden
+              className="shrink-0 group-hover:translate-x-1 transition-transform"
+            />
+          </Link>
         </div>
       </div>
     </motion.div>

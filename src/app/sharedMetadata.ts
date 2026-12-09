@@ -11,7 +11,7 @@ export const baseOpenGraph: NonNullable<Metadata["openGraph"]> = {
       url: "/og.png",
       width: 1200,
       height: 630,
-      alt: "Pranjal Lakra — Full-stack Developer",
+      alt: "Pranjal Lakra — QA Lead & Frontend Developer",
     },
   ],
 };

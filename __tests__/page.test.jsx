@@ -1,51 +1,50 @@
 import { render, screen } from "@testing-library/react";
 import Homepage from "../src/app/page";
-
-// Mock the framer-motion module
-jest.mock("framer-motion", () => ({
-  motion: {
-    div: ({ children, ...props }) => <div {...props}>{children}</div>,
-  },
-}));
+import { coreSkills, featuredProject } from "../src/constants";
 
 // mock next/image
 jest.mock("next/image", () => ({
   __esModule: true,
-  default: (props) => (
-    <img {...props} priority={props.priority ? "true" : undefined} />
-  ),
-}));
-
-// Mock the next/link component
-jest.mock("next/link", () => ({
-  __esModule: true,
-  default: ({ children, href }) => <a href={href}>{children}</a>,
+  default: ({ fill, priority, ...props }) => <img {...props} />,
 }));
 
 describe("Homepage", () => {
-  it("renders the homepage correctly", () => {
-  render(<Homepage />);
+  beforeEach(() => render(<Homepage />));
 
-  // main heading - check for heading element and key parts of text
-  expect(screen.getByRole('heading', { level: 1 })).toBeInTheDocument();
-  expect(screen.getByText(/Crafting/)).toBeInTheDocument();
-  expect(screen.getByText(/Scalable/)).toBeInTheDocument();
-  expect(screen.getByText(/Solutions/)).toBeInTheDocument();
-  expect(screen.getByText(/Code/)).toBeInTheDocument();
+  it("leads with the headline and current role", () => {
+    // Text content, not the accessible name: jsdom inserts a space before the
+    // "." after the underlined span, which real browsers don't.
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
+      "I build web apps, then try hard to break them."
+    );
+    expect(
+      screen.getByText("QA Lead & Frontend Developer at Zendr")
+    ).toBeInTheDocument();
+    expect(screen.getByText(/Hi, I'm Pranjal/)).toBeInTheDocument();
+  });
 
-  // introduction text - use a partial match
-  expect(
-    screen.getByText(/Hello! I'm Pranjal, a full-stack web developer passionate about/)
-  ).toBeInTheDocument();
+  it("lists the core stack", () => {
+    const list = screen.getByRole("list", { name: "Core stack" });
+    coreSkills.forEach((skill) =>
+      expect(list).toHaveTextContent(skill)
+    );
+  });
 
-  // Check for navigation links
-  expect(screen.getByText("view my work")).toBeInTheDocument();
-  expect(screen.getByText("contact me")).toBeInTheDocument();
-  expect(screen.getByText("about me")).toBeInTheDocument();
+  it("links to the other pages", () => {
+    expect(screen.getByRole("link", { name: "view my work" })).toHaveAttribute("href", "/portfolio");
+    expect(screen.getByRole("link", { name: "about me" })).toHaveAttribute("href", "/about");
+    expect(screen.getByRole("link", { name: "contact me" })).toHaveAttribute("href", "/contact");
+  });
 
-  const heroImage = screen.getByAltText("image");
-  expect(heroImage).toBeInTheDocument();
-  expect(heroImage).toHaveAttribute("src", "/hero.png");
-});
+  it("teases the latest project", () => {
+    const teaser = document.querySelector('[data-test="latest-work"]');
+    expect(teaser).toHaveAttribute("href", "/portfolio");
+    expect(teaser).toHaveTextContent(featuredProject.title);
+  });
 
+  it("describes the portrait", () => {
+    expect(
+      screen.getByAltText("Illustrated portrait of Pranjal")
+    ).toHaveAttribute("src", "/hero.png");
+  });
 });

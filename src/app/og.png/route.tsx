@@ -49,7 +49,7 @@ export function GET() {
           </span>
         </div>
         <div style={{ fontSize: 76, fontWeight: 700, lineHeight: 1.1 }}>
-          Crafting Scalable Solutions, One Line of Code at a Time
+          I build web apps, then try hard to break them.
         </div>
         <div style={{ display: "flex", alignItems: "center", gap: 16, fontSize: 32 }}>
           <div
@@ -60,7 +60,7 @@ export function GET() {
               background: "#f87171", // red-400 accent
             }}
           />
-          Full-stack developer · TypeScript · Next.js · Node.js · AWS
+          QA Lead & Frontend Developer · TypeScript · Next.js · Playwright
         </div>
       </div>
     ),

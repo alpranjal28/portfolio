@@ -20,7 +20,7 @@ Tailwind default palette only — no custom colors in `tailwind.config.ts`.
 | Ink / primary | `bg-black`, `text-black`, `ring-black` | Primary buttons, active nav link, logo, timeline line, cursor icons |
 | On primary | `text-white` | Text on black |
 | Hover | `hover:bg-gray-700 hover:text-white` | Nav links, skill chips |
-| Accent | `bg-red-400`, `ring-red-400`, `text-red-600` | Small highlights only: skill dots, timeline nodes, dates |
+| Accent | `bg-red-400`, `ring-red-400`, `text-red-600`, `decoration-red-400` | Small highlights only: skill dots, timeline nodes, dates, the wavy underline on the home headline |
 | Surface | `bg-white` | Cards/labels on the gradient (experience timeline) |
 | Muted text | `text-gray-600`, `text-gray-700` | Secondary labels (e.g. "404") |
 | Project gradients | `bg-gradient-to-br` + one of `from-blue-300 to-violet-300`, `from-violet-300 to-purple-300`, `from-purple-300 to-red-300`, `from-red-300 to-blue-300` | Frame behind project screenshots; rotate through in this order. Never put text on them: white on pastel is unreadable |
@@ -38,13 +38,17 @@ Font: **Inter** via `next/font` (set in `layout.tsx`). No other fonts.
 | Level | Classes | Example |
 |---|---|---|
 | Display | `text-6xl md:text-8xl` (bold optional), `tracking-wider` for big headlines | 404 heading |
-| Hero headline | `text-4xl md:text-6xl font-semibold` | Home page |
+| Hero headline | `text-4xl md:text-5xl 2xl:text-6xl font-semibold`; one key phrase gets `underline decoration-wavy decoration-red-400 decoration-2 whitespace-nowrap` | Home page |
 | Page title | `font-bold text-4xl lg:text-5xl tracking-wide` **UPPERCASE** + a one-line `text-lg lg:text-xl` intro | MY WORK |
 | Project title | `text-3xl xl:text-5xl font-bold tracking-wide` (featured), `text-2xl font-bold` (grid card) | Portfolio |
 | Section title | `font-bold text-2xl lg:text-3xl` **UPPERCASE** | BIOGRAPHY, SKILLS, EXPERIENCE |
 | Sub-heading | `text-lg lg:text-xl font-medium capitalize` | Skill groups |
 | Body | `text-lg lg:text-xl` (long text), `md:text-xl lg:text-2xl` (hero intro) | |
 | Small / meta | `text-sm`, `italic` for quotes & descriptions | Timeline |
+
+When text runs into an inline element, keep the space inside the text
+string (`{"…try hard to "}<span>`), not as a separate `{" "}`: Chrome drops a
+lone space node from the accessible name when the line wraps there.
 
 Link and button labels are lowercase and conversational ("view my work",
 "contact me", "take me home").
@@ -176,7 +180,7 @@ for coffee and never came back." Avoid corporate phrasing.
 
 | Pattern | Best example |
 |---|---|
-| Two-column hero, buttons | `src/app/page.tsx` |
+| Two-column hero, core-stack chips, buttons, latest-work teaser | `src/app/page.tsx` |
 | Section titles, chips, timeline, scroll hint | `src/components/about/sections.tsx` |
 | Sticky sidebar: profile card + section progress | `src/app/about/page.tsx` |
 | Featured card, project grid, tags, round CTA | `src/app/portfolio/page.tsx` |

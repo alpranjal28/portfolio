@@ -16,12 +16,12 @@ const inter = Inter({
 // const googleAnalyticsId = process.env.GOOGLE_ANALYTICS_ID as string;
 
 const description =
-  "Pranjal Lakra — full-stack web developer building scalable, user-focused apps with TypeScript, Next.js, Node.js, PostgreSQL, WebSockets and AWS.";
+  "Pranjal Lakra — QA Lead and frontend developer at Zendr. I build web apps with TypeScript, React and Next.js, then test them with Playwright.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Pranjal Lakra | Full-stack Developer",
+    default: "Pranjal Lakra | QA Lead & Frontend Developer",
     template: "%s | Pranjal Lakra",
   },
   description,
@@ -29,13 +29,13 @@ export const metadata: Metadata = {
   openGraph: {
     ...baseOpenGraph,
     url: "/",
-    title: "Pranjal Lakra | Full-stack Developer",
+    title: "Pranjal Lakra | QA Lead & Frontend Developer",
     description,
   },
   twitter: {
     card: "summary_large_image",
     images: ["/og.png"],
-    title: "Pranjal Lakra | Full-stack Developer",
+    title: "Pranjal Lakra | QA Lead & Frontend Developer",
     description,
   },
 };

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { baseOpenGraph } from "../sharedMetadata";
 
 const description =
-  "From plant biotechnology to full-stack development — Pranjal Lakra's story, skills and experience.";
+  "From plant biotechnology to QA and frontend development — Pranjal Lakra's story, skills and experience.";
 
 export const metadata: Metadata = {
   title: "About",
