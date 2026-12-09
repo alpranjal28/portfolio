@@ -130,7 +130,7 @@ export default function Homepage() {
               </span>
               <span className="font-semibold">{featuredProject.title}</span>
               <span className="text-muted-strong">
-                A real-time whiteboard with 52 Playwright specs
+                A real-time whiteboard with 114 Playwright tests
               </span>
             </span>
             <ArrowRight

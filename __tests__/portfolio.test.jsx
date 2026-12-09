@@ -62,6 +62,13 @@ describe("PortfolioPage", () => {
     });
   });
 
+  it("labels the test suite's link as a test report", () => {
+    const suite = projects.find((p) => p.liveLabel === "test report");
+    const link = screen.getByRole("link", { name: `Test report: ${suite.title} (opens in a new tab)` });
+    expect(link).toHaveTextContent("test report");
+    expect(link).toHaveAttribute("href", suite.live);
+  });
+
   it("lists earlier projects compactly, saying when a demo is gone", () => {
     const rows = document.querySelectorAll('[data-test="earlier-project"]');
     expect(rows).toHaveLength(earlierProjects.length);
@@ -80,7 +87,10 @@ describe("PortfolioPage", () => {
 
   it("opens live sites and source code safely in a new tab", () => {
     [featuredProject, ...projects].forEach((project) => {
-      const live = screen.getByRole("link", { name: `Live site: ${project.title} (opens in a new tab)` });
+      const label = project.liveLabel ?? "live site";
+      const live = screen.getByRole("link", {
+        name: `${label[0].toUpperCase()}${label.slice(1)}: ${project.title} (opens in a new tab)`,
+      });
       expect(live).toHaveAttribute("href", project.live);
       expect(live).toHaveAttribute("target", "_blank");
       expect(live).toHaveAttribute("rel", "noopener noreferrer");

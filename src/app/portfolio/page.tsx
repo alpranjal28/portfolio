@@ -60,6 +60,7 @@ const ProjectLinks = ({
   /** Smaller buttons kept on one line, for the earlier-projects rows. */
   compact?: boolean;
 }) => {
+  const label = project.liveLabel ?? "live site";
   const size = compact
     ? "px-3 py-1.5 text-sm"
     : "px-4 py-2 text-sm md:text-base";
@@ -73,10 +74,10 @@ const ProjectLinks = ({
         <Link
           href={project.live}
           {...external}
-          aria-label={`Live site: ${project.title} (opens in a new tab)`}
+          aria-label={`${label[0].toUpperCase()}${label.slice(1)}: ${project.title} (opens in a new tab)`}
           className={`${size} rounded-lg ring-2 ring-ink bg-ink text-paper hover:bg-ink-soft hover:ring-ink-soft transition-colors flex items-center gap-1.5`}
         >
-          live site <ArrowUpRight size={16} aria-hidden />
+          {label} <ArrowUpRight size={16} aria-hidden />
         </Link>
       ) : (
         <span className="text-sm text-muted">no longer hosted</span>
@@ -225,7 +226,7 @@ const PortfolioPage = () => (
                   </span>
                 </div>
                 <p className="text-muted-strong grow">{project.summary}</p>
-                <Tags tags={project.tags} />
+                <Tags tags={project.tags} highlight={project.highlightTags} />
                 <ProjectLinks project={project} />
               </motion.li>
             ))}

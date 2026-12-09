@@ -44,7 +44,7 @@ Tailwind CSS 3, framer-motion, zustand.
 - `src/constants/` also holds the portfolio projects: `featuredProject`,
   `projects` (cards, strongest first) and `earlierProjects` (compact rows).
   `source` = GitHub repo; omit `live` when a demo is down (shows "no longer
-  hosted").
+  hosted"); `liveLabel` renames the live button (e.g. "test report").
 - Résumé: `public/pranjal-lakra-resume.pdf` (public copy, no phone number),
   linked via `CONTACT.resume` from the home buttons and `ProfileCard`.
   To update, replace the file and keep the name.

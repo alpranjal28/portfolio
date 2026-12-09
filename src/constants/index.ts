@@ -183,6 +183,8 @@ export type Project = {
   thumb?: string;
   /** Omit when the demo is no longer hosted; the page says so instead. */
   live?: string;
+  /** Text for the `live` button when it isn't a site (default "live site"). */
+  liveLabel?: string;
   source?: string;
 };
 
@@ -193,7 +195,7 @@ export const featuredProject: Project = {
     "A real-time collaborative whiteboard: sketch on a shared canvas and see everyone else's strokes appear live.",
   highlights: [
     "Turborepo monorepo: a Next.js app, an Express API and a WebSocket server sharing one Prisma + PostgreSQL layer.",
-    "52 Playwright spec files covering the canvas, the API and auth, run in CI on every push.",
+    "114 Playwright tests covering the canvas, the API, auth and accessibility, run in Chromium and Firefox on every push.",
   ],
   tags: [
     "Next.js",
@@ -221,6 +223,18 @@ export const featuredProject: Project = {
 /** Project cards under the featured one: the strongest work first. */
 export const projects: Project[] = [
   {
+    title: "Draw.app test suite",
+    year: "2026",
+    summary:
+      "The 114 Playwright tests behind Draw.app: two people drawing live, the API, auth, and an accessibility audit that found 4 WCAG issues, since fixed. Chromium and Firefox, on every push.",
+    tags: ["Playwright", "TypeScript", "axe-core", "GitHub Actions"],
+    highlightTags: ["Playwright"],
+    img: "/projects/draw-app-tests.webp",
+    live: "https://alpranjal28.github.io/mspaint/",
+    liveLabel: "test report",
+    source: `${CONTACT.github}/mspaint/tree/main/e2e`,
+  },
+  {
     title: "Food App",
     year: "2024",
     summary:
@@ -240,6 +254,13 @@ export const projects: Project[] = [
     live: "https://refresh.altherius.in/",
     source: `${CONTACT.github}/portfolio-refresh`,
   },
+];
+
+/**
+ * Older learning projects, listed compactly (title, year, summary, links)
+ * below the cards. `img`/`tags` are kept for reuse but not shown there.
+ */
+export const earlierProjects: Project[] = [
   {
     title: "Multistep Form",
     year: "2024",
@@ -250,13 +271,6 @@ export const projects: Project[] = [
     live: "https://nablasol.altherius.in/",
     source: `${CONTACT.github}/nablasol`,
   },
-];
-
-/**
- * Older learning projects, listed compactly (title, year, summary, links)
- * below the cards. `img`/`tags` are kept for reuse but not shown there.
- */
-export const earlierProjects: Project[] = [
   {
     title: "Car Showcase",
     year: "2024",
