@@ -13,11 +13,11 @@ describe('Contact Form Submission', () => {
 
   it('should submit the form successfully', () => {
     // Fill out the form
-    cy.get(`[data-test="contact-email-input-mobile"]`).type('test@example.com')
-    cy.get(`[data-test="contact-message-input-mobile"]`).type('This is a test message')
+    cy.get(`[data-test="contact-email-input"]`).type('test@example.com')
+    cy.get(`[data-test="contact-message-input"]`).type('This is a test message')
     
     // Submit the form
-    cy.contains('button', 'Send Message').click()
+    cy.contains('button', 'send message').click()
     
     // Wait for the API call
     cy.wait('@emailSubmission')
@@ -34,11 +34,11 @@ describe('Contact Form Submission', () => {
     }).as('emailSubmissionError')
     
     // Fill out the form
-    cy.get(`[data-test="contact-email-input-mobile"]`).type('test@example.com')
-    cy.get(`[data-test="contact-message-input-mobile"]`).type('This is a test message')
+    cy.get(`[data-test="contact-email-input"]`).type('test@example.com')
+    cy.get(`[data-test="contact-message-input"]`).type('This is a test message')
     
     // Submit the form
-    cy.contains('button', 'Send Message').click()
+    cy.contains('button', 'send message').click()
     
     // Wait for the API call
     cy.wait('@emailSubmissionError')

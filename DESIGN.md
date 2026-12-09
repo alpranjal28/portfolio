@@ -29,8 +29,7 @@ Tailwind default palette only — no custom colors in `tailwind.config.ts`.
 Rules:
 - Pastels are **300 or lighter**; saturated colors (500+) only as tiny accents.
 - Don't introduce dark sections (`zinc-900`, `slate-800`…) or blue→purple
-  button gradients. *Known exception:* the contact form card currently uses
-  them — treat it as legacy, not as a pattern to copy.
+  button gradients.
 
 ## 2. Typography
 
@@ -90,6 +89,16 @@ optionally inside a rotating text ring (portfolio "Hire Me").
 **White label card:** `bg-white p-3 font-semibold rounded-lg` (one corner
 squared toward its anchor, e.g. `rounded-s-lg rounded-b-lg`).
 
+**Form** — white card (`bg-white rounded-xl p-6 md:p-8`), uppercase section
+title, every field wrapped in a `<label>` with a visible `text-sm
+font-semibold` caption:
+```tsx
+<input className="w-full rounded-lg bg-white/60 ring-2 ring-black/10 focus:ring-black outline-none p-3 transition-shadow placeholder:text-gray-500" />
+```
+Submit is a full-width primary button; disable it and say "sending…" while
+busy. Status text: `text-green-700` / `text-red-600`, inside an
+`aria-live="polite"` region.
+
 **Toasts:** `react-toastify`, already mounted in `layout.tsx`
 (bottom-right, dark theme, 1s). Use `toast("...")`; don't add another container.
 
@@ -146,4 +155,5 @@ for coffee and never came back." Avoid corporate phrasing.
 | Section titles, chips, timeline, scroll hint | `src/app/about/page.tsx` |
 | Gradient cards, snap scroll, round CTA | `src/app/portfolio/page.tsx` |
 | Centered message page | `src/app/not-found.tsx` |
+| Form, labelled inputs, contact links | `src/app/contact/page.tsx` |
 | Shell, curtains, background | `src/components/transitionProvider.tsx` |

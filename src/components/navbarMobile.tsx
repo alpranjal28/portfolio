@@ -5,6 +5,7 @@ import { links } from "./navbar";
 import Link from "next/link";
 import { Github, Linkedin } from "./icons";
 import { CopyEmail } from "./copyEmail";
+import { CONTACT } from "@/constants";
 
 export const NavbarMobile = () => {
   const { isOpen, setIsOpen, toggle } = useNavStore();
@@ -108,11 +109,11 @@ export const NavbarMobile = () => {
             variants={listItemVariants}
             className=" flex flex-row space-x-4 items-center"
           >
-            <Link href={"https://github.com/alpranjal28"} target="_blank">
+            <Link href={CONTACT.github} target="_blank">
               <Github />
             </Link>
             <Link
-              href={"https://www.linkedin.com/in/pranjal-altherius-lakra/"}
+              href={CONTACT.linkedin}
               target="_blank"
             >
               <Linkedin />

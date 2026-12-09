@@ -2,6 +2,7 @@ import Link from "next/link";
 import NavLink from "./navLink";
 import { Github, Linkedin } from "./icons";
 import { CopyEmail } from "./copyEmail";
+import { CONTACT } from "@/constants";
 import { NavbarMobile } from "./navbarMobile";
 
 export const links = [
@@ -38,11 +39,11 @@ const Navbar = () => {
 
       {/* SOCIAL */}
       <div className="hidden md:flex justify-end gap-4 w-1/3 items-center container">
-        <Link href={"https://github.com/alpranjal28"} target="_blank">
+        <Link href={CONTACT.github} target="_blank">
           <Github color="white" />
         </Link>
         <Link
-          href={"https://www.linkedin.com/in/pranjal-altherius-lakra/"}
+          href={CONTACT.linkedin}
           target="_blank"
         >
           <Linkedin color="white" />

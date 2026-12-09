@@ -25,86 +25,98 @@ process.env.NEXT_PUBLIC_SERVICE_EMAIL_ID = 'test-service-id';
 process.env.NEXT_PUBLIC_TEMPLATE_ID = 'test-template-id';
 process.env.NEXT_PUBLIC_PUBLIC_KEY = 'test-public-key';
 
+const fillAndSubmit = () => {
+  fireEvent.change(screen.getByLabelText(/message/i), { target: { value: 'Test message' } });
+  fireEvent.change(screen.getByLabelText(/^email$/i), { target: { value: 'test@example.com' } });
+  fireEvent.click(screen.getByRole('button', { name: /send message/i }));
+};
+
 describe('ContactPage', () => {
   beforeEach(() => {
     jest.clearAllMocks();
+    navigator.clipboard.writeText.mockResolvedValue(undefined);
   });
 
-  it('renders the contact page with form elements', () => {
+  it('renders a single labelled form', () => {
     render(<ContactPage />);
-    
-    // Check if the main heading elements are present
+
     expect(screen.getByText('Get in touch')).toBeInTheDocument();
-    
-    // Check if form elements are present
-    expect(screen.getAllByPlaceholderText(/your message/i)[0]).toBeInTheDocument();
-    expect(screen.getAllByPlaceholderText(/your email/i)[0]).toBeInTheDocument();
-    expect(screen.getAllByText(/send message/i)[0]).toBeInTheDocument();
+    expect(screen.getAllByRole('textbox', { name: /message/i })).toHaveLength(1);
+    expect(screen.getByLabelText(/^email$/i)).toBeRequired();
+    expect(screen.getByLabelText(/message/i)).toBeRequired();
+    expect(screen.getByLabelText(/name/i)).not.toBeRequired();
+    expect(screen.getByRole('button', { name: /send message/i })).toBeInTheDocument();
   });
 
-  it('handles form submission successfully', async () => {
-    // Mock successful email submission
+  it('sends the form the user filled in and shows success', async () => {
     emailjs.sendForm.mockResolvedValueOnce({ text: 'Success' });
-    
+
     render(<ContactPage />);
-    
-    // Fill out the form (using the mobile version for simplicity)
-    const messageInput = screen.getAllByPlaceholderText(/your message/i)[0];
-    const emailInput = screen.getAllByPlaceholderText(/your email/i)[0];
-    const submitButton = screen.getAllByText(/send message/i)[0];
-    
-    fireEvent.change(messageInput, { target: { value: 'Test message' } });
-    fireEvent.change(emailInput, { target: { value: 'test@example.com' } });
-    fireEvent.click(submitButton);
-    
-    // Check if emailjs.sendForm was called with correct parameters
+    fillAndSubmit();
+
+    const form = screen.getByLabelText(/message/i).closest('form');
     expect(emailjs.sendForm).toHaveBeenCalledWith(
       'test-service-id',
       'test-template-id',
-      expect.any(Object),
+      form,
       { publicKey: 'test-public-key' }
     );
-    
-    // Wait for success message to appear
-    await waitFor(() => {
-      expect(screen.getAllByText(/Message sent successfully/i)[0]).toBeInTheDocument();
-    });
+
+    expect(await screen.findByText(/Message sent successfully/i)).toBeInTheDocument();
+    expect(screen.getByLabelText(/message/i)).toHaveValue('');
   });
 
-  it('handles form submission error', async () => {
-    // Mock failed email submission
+  it('disables the button while sending to prevent double submits', async () => {
+    let resolve;
+    emailjs.sendForm.mockReturnValueOnce(new Promise((r) => { resolve = r; }));
+
+    render(<ContactPage />);
+    fillAndSubmit();
+
+    const button = await screen.findByRole('button', { name: /sending/i });
+    expect(button).toBeDisabled();
+    fireEvent.submit(button.closest('form'));
+    expect(emailjs.sendForm).toHaveBeenCalledTimes(1);
+
+    resolve({ text: 'Success' });
+    expect(await screen.findByText(/Message sent successfully/i)).toBeInTheDocument();
+  });
+
+  it('shows an error when sending fails', async () => {
     emailjs.sendForm.mockRejectedValueOnce(new Error('Failed to send email'));
-    
+
     render(<ContactPage />);
-    
-    // Fill out the form
-    const messageInput = screen.getAllByPlaceholderText(/your message/i)[0];
-    const emailInput = screen.getAllByPlaceholderText(/your email/i)[0];
-    const submitButton = screen.getAllByText(/send message/i)[0];
-    
-    fireEvent.change(messageInput, { target: { value: 'Test message' } });
-    fireEvent.change(emailInput, { target: { value: 'test@example.com' } });
-    fireEvent.click(submitButton);
-    
-    // Wait for error message to appear
-    await waitFor(() => {
-      expect(screen.getAllByText(/Something went wrong/i)[0]).toBeInTheDocument();
-    });
+    fillAndSubmit();
+
+    expect(await screen.findByText(/Something went wrong/i)).toBeInTheDocument();
   });
 
-  it('copies email to clipboard when email icon is clicked', async () => {
+  it('does not send when the honeypot is filled', async () => {
+    const { container } = render(<ContactPage />);
+    fireEvent.change(container.querySelector('input[name="website"]'), { target: { value: 'spam' } });
+    fillAndSubmit();
+
+    expect(await screen.findByText(/Message sent successfully/i)).toBeInTheDocument();
+    expect(emailjs.sendForm).not.toHaveBeenCalled();
+  });
+
+  it('copies email to clipboard when the email button is clicked', async () => {
     const { toast } = require('react-toastify');
-    
+
     render(<ContactPage />);
-    
-    // Find and click the email copy button (using attribute selector instead of role)
-    const emailButton = screen.getByRole('button', { name: '' });
-    fireEvent.click(emailButton);
-    
-    // Check if clipboard API was called with correct email
+    fireEvent.click(screen.getByRole('button', { name: /alpranjal28@gmail\.com/i }));
+
     expect(navigator.clipboard.writeText).toHaveBeenCalledWith('alpranjal28@gmail.com');
-    
-    // Check if toast notification was shown
-    expect(toast).toHaveBeenCalledWith('Email copied to clipboard!');
+    await waitFor(() => expect(toast).toHaveBeenCalledWith('Email copied to clipboard!'));
+  });
+
+  it('tells the user when copying fails', async () => {
+    const { toast } = require('react-toastify');
+    navigator.clipboard.writeText.mockRejectedValueOnce(new Error('denied'));
+
+    render(<ContactPage />);
+    fireEvent.click(screen.getByRole('button', { name: /alpranjal28@gmail\.com/i }));
+
+    await waitFor(() => expect(toast).toHaveBeenCalledWith(expect.stringMatching(/couldn't copy/i)));
   });
 });

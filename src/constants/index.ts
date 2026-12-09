@@ -67,3 +67,9 @@ export const socials = [
     alt: "email",
   },
 ];
+
+export const CONTACT = {
+  email: "alpranjal28@gmail.com",
+  github: "https://github.com/alpranjal28",
+  linkedin: "https://www.linkedin.com/in/pranjal-altherius-lakra/",
+};
