@@ -18,7 +18,7 @@ describe("Homepage", () => {
       "I build web apps, then try hard to break them."
     );
     expect(
-      screen.getByText("QA Lead & Frontend Developer at Zendr")
+      screen.getByText("QA Lead & Frontend Developer at Zendr Business")
     ).toBeInTheDocument();
     expect(screen.getByText(/Hi, I'm Pranjal/)).toBeInTheDocument();
   });

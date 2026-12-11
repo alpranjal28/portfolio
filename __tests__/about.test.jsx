@@ -31,7 +31,7 @@ describe("AboutPage", () => {
 
     // Check for biography content
     expect(
-      screen.getByText(/QA Lead and frontend developer at Zendr/i)
+      screen.getByText(/QA Lead and frontend developer at Zendr Business/i)
     ).toBeInTheDocument();
 
     // Check for quote
