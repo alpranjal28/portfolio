@@ -21,7 +21,7 @@ export const AboutBio = ({ id, className = "" }: SectionProps) => (
     {/* BIOGRAPHY DESCRIPTION */}
     <div className="text-lg lg:text-xl space-y-4">
       <p>
-        I&apos;m a QA Lead and frontend developer at Zendr. I joined in August
+        I&apos;m a QA Lead and frontend developer at Zendr Business. I joined in August
         2025 to build the Next.js dashboard and its component library, and since
         July 2026 I&apos;ve led QA: test strategy, a 400+ case Playwright
         regression suite, calculation checks from invoices to stock levels, and

@@ -44,12 +44,12 @@ export default function Homepage() {
             </h1>
             <p className="text-lg md:text-xl font-medium flex items-center gap-2">
               <span className="w-2.5 h-2.5 rounded-full bg-red-400" aria-hidden />
-              QA Lead &amp; Frontend Developer at Zendr
+              QA Lead &amp; Frontend Developer at Zendr Business
             </p>
           </div>
 
           <p className="md:text-xl lg:text-lg 2xl:text-xl">
-            Hi, I&apos;m Pranjal. I build the Next.js dashboard at Zendr and lead
+            Hi, I&apos;m Pranjal. I build the Next.js dashboard at Zendr Business and lead
             its QA, from test strategy to a 400+ case Playwright suite. I came to
             code from science, so I treat every feature like an experiment: test
             it, measure it, and trust the data.

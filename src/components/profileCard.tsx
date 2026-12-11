@@ -40,7 +40,7 @@ export const ProfileCard = ({
       </div>
       <div>
         <p className="font-semibold">QA Lead &amp; Frontend Developer</p>
-        <p className="text-sm text-muted">at Zendr</p>
+        <p className="text-sm text-muted">at Zendr Business</p>
       </div>
       <div className="flex flex-wrap items-center gap-3">
         <button
