@@ -99,7 +99,7 @@ export type Experience = {
 export const experiences: Experience[] = [
   {
     title: "QA Lead & Frontend Developer",
-    org: "Zendr",
+    org: "Zendr Business",
     description:
       "QA Lead since July 2026, after joining as frontend developer in August 2025.",
     highlights: [

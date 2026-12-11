@@ -17,7 +17,7 @@ const inter = Inter({
 // const googleAnalyticsId = process.env.GOOGLE_ANALYTICS_ID as string;
 
 const description =
-  "Pranjal Lakra — QA Lead and frontend developer at Zendr. I build web apps with TypeScript, React and Next.js, then test them with Playwright.";
+  "Pranjal Lakra — QA Lead and frontend developer at Zendr Business. I build web apps with TypeScript, React and Next.js, then test them with Playwright.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
