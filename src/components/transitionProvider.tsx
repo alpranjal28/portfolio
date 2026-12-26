@@ -6,6 +6,7 @@ import {
   useReducedMotion,
 } from "framer-motion";
 import Navbar from "./navbar";
+import { SeasonalParticles, SeasonalToggle } from "./seasonalParticles";
 import { usePathname } from "next/navigation";
 
 const TransitionProvider = ({
@@ -23,17 +24,20 @@ const TransitionProvider = ({
   // re-lays out the page every frame. Sliding a 140vh panel by the amount its
   // height used to change gives the same picture: the visible edge sits at
   // 140vh + y (top curtain) or 140vh - y from the bottom (bottom curtain).
+  // They rest 1vh past the edge, or rounding leaves a hairline on phones.
   return (
     <MotionConfig reducedMotion="user">
       <AnimatePresence mode="wait">
         <div
           key={pathname}
-          className="w-screen h-screen bg-gradient-to-b from-page-from to-page-to"
+          // isolate: keeps the particles' negative z-index above this gradient.
+          className="isolate w-screen h-screen bg-gradient-to-b from-page-from to-page-to"
         >
+          <SeasonalParticles />
           <motion.div
             className="h-[140vh] w-screen fixed bg-black top-0 rounded-b-[100px] z-40"
             initial={{ y: "-40vh" }}
-            animate={{ y: "-140vh" }}
+            animate={{ y: "-141vh" }}
             exit={{ y: "0vh" }}
             transition={
               reduceMotion
@@ -54,7 +58,7 @@ const TransitionProvider = ({
             className="h-[140vh] w-screen fixed bg-black rounded-t-[100px] bottom-0 z-40"
             initial={{ y: "0vh" }}
             animate={{
-              y: "140vh",
+              y: "141vh",
               transition: reduceMotion
                 ? { duration: 0 }
                 : { type: "tween", duration: 0.3, delay: 0.4, ease: "easeOut" },
@@ -64,6 +68,8 @@ const TransitionProvider = ({
             <Navbar />
           </div>
           <main className="h-[calc(100vh-6rem)]">{children}</main>
+          {/* Phones have no free corner: there it is in the mobile menu. */}
+          <SeasonalToggle className="hidden md:block fixed bottom-3 left-3 z-30 bg-surface/50 text-muted hover:bg-ink hover:text-paper" />
         </div>
       </AnimatePresence>
     </MotionConfig>

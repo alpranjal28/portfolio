@@ -166,6 +166,7 @@ Radius scale: `rounded` (chips, small), `rounded-lg` (buttons, cards),
 | Section reveal | `useInView(ref, { once: true })` → slide in from `x: "-100vw"` to `x: 0` |
 | Idle hint | Scroll-mouse icon bobbing: `opacity 0.2→1, y 0→10px`, `repeat: Infinity, duration: 3, easeInOut` |
 | Decorative spin | `rotate: 360`, `duration: 8, ease: "linear", repeat: Infinity` |
+| Seasonal particles | Handled by `TransitionProvider` (`components/seasonalParticles.tsx`): snow, petals, fireflies or leaves by the visitor's month, behind all content. Keep it faint, slow (15–25s to cross) and sparse; off under reduced motion, with an off switch (bottom-left corner; in the menu on phones). Preview with `?season=winter\|spring\|summer\|autumn`. |
 | Press | `whileTap={{ scale: 0.98 }}` |
 | Hover color | `transition-colors` (Tailwind), ~100–300ms |
 

@@ -6,6 +6,7 @@ import Link from "next/link";
 import { Github, Linkedin } from "./icons";
 import { CopyEmail } from "./copyEmail";
 import { CONTACT } from "@/constants";
+import { SeasonalToggle } from "./seasonalParticles";
 import { ThemeToggle } from "./themeToggle";
 
 export const NavbarMobile = () => {
@@ -132,6 +133,7 @@ export const NavbarMobile = () => {
               <Linkedin />
             </Link>
             <CopyEmail />
+            <SeasonalToggle className="relative bg-ink text-paper" iconSize={24} />
           </motion.div>
         </motion.div>
       )}

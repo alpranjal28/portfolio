@@ -9,6 +9,7 @@ import {
   ExternalLink,
   FileDown,
   House,
+  Sparkles,
   SunMoon,
 } from "lucide-react";
 import {
@@ -128,6 +129,7 @@ export const Cursor = () => {
       {cursorOver === "copy" && <Clipboard />}
       {cursorOver === "external" && <ExternalLink />}
       {cursorOver === "theme" && <SunMoon />}
+      {cursorOver === "season" && <Sparkles />}
       {cursorOver === "resume" && <FileDown />}
       {cursorOver === "javascript" && <JavaScript />}
       {cursorOver === "typescript" && <TypeScript />}
